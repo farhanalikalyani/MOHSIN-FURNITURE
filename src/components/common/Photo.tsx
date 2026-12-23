@@ -1,5 +1,6 @@
 import { photoManifest } from '@/data/photo-manifest'
 import { photoAlt, type PhotoName } from '@/data/photos'
+import { asset } from '@/lib/asset'
 import { cx } from '@/lib/cx'
 
 interface PhotoProps {
@@ -14,7 +15,7 @@ interface PhotoProps {
 
 export function Photo({ name, sizes, className, priority, decorative }: PhotoProps) {
   const { width, height, widths, color } = photoManifest[name]
-  const src = (w: number) => `/images/${name}-${w}.webp`
+  const src = (w: number) => asset(`/images/${name}-${w}.webp`)
   return (
     <img
       src={src(widths[Math.min(1, widths.length - 1)])}

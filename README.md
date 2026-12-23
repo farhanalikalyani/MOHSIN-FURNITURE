@@ -28,6 +28,10 @@ React, Vite, TypeScript, Tailwind CSS, Framer Motion, React Router. Every page i
 
 ## Deploying
 
+**GitHub Pages:** in the repository choose Settings > Pages > Source: **GitHub Actions**. Every push to `main` then builds and publishes the site through `.github/workflows/deploy.yml`. Do not use "Deploy from a branch": it publishes the source code unbuilt, which shows a blank page.
+
+**Other hosts:**
+
 1. Set `siteUrl` in `business.ts` to the final domain. This switches on canonical links and `sitemap.xml`. (The `SITE_URL` environment variable overrides it.)
 2. Run `npm run build` and publish `dist/`. On Vercel, Netlify or Cloudflare Pages use build command `npm run build` and output directory `dist`.
 3. On other hosts, make sure `/about` serves `about.html` and unknown URLs serve `404.html`.

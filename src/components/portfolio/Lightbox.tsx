@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { AnimatePresence, m, type PanInfo } from 'framer-motion'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
+import { asset } from '@/lib/asset'
 import { photoManifest } from '@/data/photo-manifest'
 import { photoAlt, type PhotoName } from '@/data/photos'
 import { useScrollLock } from '@/hooks/useScrollLock'
@@ -58,7 +59,7 @@ export function Lightbox({ photos, index, onChange }: LightboxProps) {
             <AnimatePresence mode="wait" initial={false}>
               <m.img
                 key={name}
-                src={`/images/${name}-${photoManifest[name].widths.at(-1)}.webp`}
+                src={asset(`/images/${name}-${photoManifest[name].widths.at(-1)}.webp`)}
                 alt={photoAlt[name]}
                 draggable={false}
                 className="absolute inset-0 m-auto max-h-full max-w-full touch-pan-y object-contain sm:px-20"

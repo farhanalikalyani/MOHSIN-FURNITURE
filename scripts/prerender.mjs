@@ -7,7 +7,7 @@ import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-const { render, renderHead, prerenderPaths, indexablePaths, business } = await import(pathToFileURL(path.resolve('dist-ssr/entry-server.js')).href)
+const { render, renderHead, prerenderPaths, indexablePaths, business, basePath } = await import(pathToFileURL(path.resolve('dist-ssr/entry-server.js')).href)
 const siteUrl = (process.env.SITE_URL || business.siteUrl).replace(/\/+$/, '')
 const template = await readFile('dist/index.html', 'utf8')
 
@@ -15,7 +15,7 @@ const template = await readFile('dist/index.html', 'utf8')
 const assets = await readdir('dist/assets')
 const preloads = assets
   .filter((f) => /^(manrope-latin-wght|cormorant-garamond-latin-500).*\.woff2$/.test(f))
-  .map((f) => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin>`)
+  .map((f) => `<link rel="preload" href="${basePath}/assets/${f}" as="font" type="font/woff2" crossorigin>`)
   .join('\n    ')
 
 async function writePage(route, file) {
