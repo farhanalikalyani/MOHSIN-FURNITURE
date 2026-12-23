@@ -6,6 +6,7 @@ import { services } from '@/data/services'
 import { enquiryChannel, type FieldRule } from '@/lib/enquiry'
 import { EnquiryStatus } from './EnquiryStatus'
 import { RadioGroup, SelectField, TextArea, TextField } from './Fields'
+import { Honeypot } from './Honeypot'
 import { useEnquiryForm } from './useEnquiryForm'
 
 const rules: FieldRule[] = [
@@ -55,6 +56,7 @@ export function ContactForm() {
           className="sm:col-span-2"
           {...field('details')}
         />
+        <Honeypot {...field('website')} />
         <div className="sm:col-span-2">
           <Button type="submit" variant="dark" arrow disabled={status === 'sending'} className="w-full sm:w-auto">
             {status === 'sending' ? 'Sending' : enquiryChannel() === 'whatsapp' ? 'Continue on WhatsApp' : 'Send enquiry'}

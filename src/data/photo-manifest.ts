@@ -154,6 +154,17 @@ export const photoManifest = {
     ],
     "color": "#977f6b"
   },
+  "kitchen-walnut-drawing": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      480,
+      960,
+      1440,
+      1600
+    ],
+    "color": "#e0dbd2"
+  },
   "lift-lobby": {
     "width": 2200,
     "height": 1650,
@@ -274,6 +285,17 @@ export const photoManifest = {
       2000
     ],
     "color": "#74625d"
+  },
+  "reception-drawing": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      960,
+      1440,
+      1600
+    ],
+    "color": "#c3bdb5"
   },
   "shelf-wall": {
     "width": 2200,

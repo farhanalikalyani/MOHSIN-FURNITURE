@@ -1,5 +1,7 @@
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
+import { ButtonAnchor } from '@/components/common/Button'
+import { hasWhatsApp, whatsAppUrl } from '@/lib/contact'
 
 const paths = [
   { to: '/contact#enquiry', title: 'Request a Quote', text: 'Furniture, kitchens, wardrobes, doors and repairs' },
@@ -17,6 +19,7 @@ export function ProjectCta() {
           <p className="mt-5 max-w-md text-lead">
             Whether you&rsquo;re planning a custom furniture piece or a larger commercial project, let&rsquo;s discuss your requirements.
           </p>
+          {hasWhatsApp() && <ButtonAnchor href={whatsAppUrl()} target="_blank" rel="noreferrer" variant="dark" arrow className="mt-7 max-sm:w-full">Message us on WhatsApp</ButtonAnchor>}
         </div>
         <ul className="border-t border-ink/30 lg:col-span-7">
           {paths.map((path) => (

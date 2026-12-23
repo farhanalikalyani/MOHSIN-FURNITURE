@@ -9,8 +9,8 @@ export function StockNote({ className }: { className?: string }) {
 
 export function SampleTag({ className }: { className?: string }) {
   return (
-    <span className={cx('inline-block bg-cream px-2.5 py-1 text-xs font-semibold leading-tight text-walnut', className)}>
-      Sample entry
+    <span className={cx('inline-block bg-cream px-3 py-1.5 text-[0.8125rem] font-semibold leading-tight text-walnut', className)}>
+      Demonstration
     </span>
   )
 }

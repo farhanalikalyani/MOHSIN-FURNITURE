@@ -29,11 +29,26 @@ export function validate(rules: FieldRule[], values: Values): Values {
   return errors
 }
 
-export function composeMessage(heading: string, rules: FieldRule[], values: Values) {
+export const MAX_FILES = 5
+const MAX_BYTES = 10 * 1024 * 1024
+
+export const sizeLabel = (bytes: number) => (bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`)
+
+export function fileProblem(file: File) {
+  if (!/\.(pdf|jpe?g|png|webp|dwg|dxf|docx?|xlsx?)$/i.test(file.name)) return `${file.name} is not a supported file type.`
+  if (file.size > MAX_BYTES) return `${file.name} is larger than 10 MB.`
+  return ''
+}
+
+/** True only when a file chosen in the form really travels with the enquiry. */
+export const attachmentsAreSent = () => enquiryChannel() === 'endpoint' && business.enquiry.acceptsAttachments
+
+export function composeMessage(heading: string, rules: FieldRule[], values: Values, files: File[] = []) {
   const lines = rules
     .map((rule) => [rule.label, (values[rule.name] ?? '').trim()])
     .filter(([, value]) => value)
     .map(([label, value]) => `${label}: ${value}`)
+  if (files.length) lines.push(`Files to share: ${files.map((file) => file.name).join(', ')}`)
   return [`${heading} (${business.name} website)`, '', ...lines].join('\n')
 }
 
@@ -46,11 +61,13 @@ export function enquiryChannel(): Channel {
 }
 
 export async function postEnquiry(form: string, rules: FieldRule[], values: Values, files: File[]) {
-  const data: Values = { form }
+  const data: Values = { ...business.enquiry.extraFields, form }
   for (const rule of rules) data[rule.name] = (values[rule.name] ?? '').trim()
 
+  if (files.length && !attachmentsAreSent()) data.filesToShare = files.map((file) => file.name).join(', ')
+
   let init: RequestInit
-  if (files.length && business.enquiry.acceptsAttachments) {
+  if (files.length && attachmentsAreSent()) {
     const body = new FormData()
     Object.entries(data).forEach(([key, value]) => body.append(key, value))
     files.forEach((file) => body.append('attachments', file))
@@ -60,4 +77,7 @@ export async function postEnquiry(form: string, rules: FieldRule[], values: Valu
   }
   const response = await fetch(business.enquiry.endpoint, { method: 'POST', signal: AbortSignal.timeout(30_000), ...init })
   if (!response.ok) throw new Error(`Enquiry endpoint answered ${response.status}`)
+  // Several form services answer 200 and report the failure in the body
+  const result: unknown = await response.json().catch(() => null)
+  if (result && typeof result === 'object' && 'success' in result && String(result.success) === 'false') throw new Error('Enquiry endpoint reported a failure')
 }

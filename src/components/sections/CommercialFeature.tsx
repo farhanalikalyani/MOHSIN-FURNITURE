@@ -1,30 +1,31 @@
-import { ButtonLink, TextLink } from '@/components/common/Button'
-import { ReceptionElevation } from '@/components/common/Drawing'
+import { ArrowRight } from 'lucide-react'
+import { Link } from 'react-router'
+import { ButtonLink } from '@/components/common/Button'
 import { Photo } from '@/components/common/Photo'
-import { ImageReveal } from '@/components/common/Reveal'
-import { commercialAreas } from '@/data/content'
+import { commercialRoles } from '@/data/content'
 
-/** Drawing and photograph share one edge-to-edge spread, like a page from a tender document. */
+/** Full-width architecture, then a direct route for each kind of commercial client. */
 export function CommercialFeature() {
   return (
-    <section className="border-y border-line bg-white lg:grid lg:grid-cols-2">
-      <div className="flex flex-col justify-between gap-12 px-[clamp(1.25rem,4.5vw,4.5rem)] py-16 lg:py-20 lg:pl-(--gutter)">
-        <div>
-          <h2 className="text-title text-walnut">Built for Bigger Visions.</h2>
-          <p className="mt-5 max-w-lg text-lead">Professional woodworking solutions for residential and commercial environments.</p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
-            <ButtonLink to="/commercial#enquiry" variant="dark" arrow>Discuss a Commercial Project</ButtonLink>
-            <TextLink to="/commercial" className="text-walnut">How we work with teams</TextLink>
-          </div>
+    <section className="border-b border-line bg-white">
+      <Photo name="lift-lobby" sizes="100vw" className="h-[clamp(20rem,62vw,54rem)] max-h-[92svh] w-full object-[50%_60%]" />
+      <div className="shell grid gap-x-16 gap-y-10 py-14 lg:grid-cols-12 lg:py-20">
+        <div className="lg:col-span-6">
+          <h2 className="text-[clamp(2.5rem,1.7rem+3.4vw,4.75rem)] leading-none text-walnut">Built for Bigger Visions.</h2>
+          <p className="mt-6 max-w-lg text-lead">Professional woodworking solutions for residential and commercial environments. Start from drawings, or from a space and an idea.</p>
+          <ButtonLink to="/commercial#enquiry" variant="dark" arrow className="mt-8 max-sm:w-full">Discuss a Commercial Project</ButtonLink>
         </div>
-        <ReceptionElevation className="w-full max-w-2xl text-walnut [--drawing-fill:var(--color-white)]" />
-        <p className="max-w-xl text-[0.9375rem] text-muted-deep">
-          {commercialAreas.map((area) => area.title).join(', ')}.
-        </p>
+        <ul className="grid content-start border-t border-line sm:grid-cols-2 sm:gap-x-8 lg:col-span-6">
+          {commercialRoles.map((role) => (
+            <li key={role.id} className="border-b border-line">
+              <Link to={`/commercial?role=${role.id}#roles`} className="group flex min-h-16 items-center justify-between gap-4 py-3">
+                <span className="label text-walnut">{role.title}</span>
+                <ArrowRight aria-hidden size={18} strokeWidth={1.5} className="text-gold-deep transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
-      <ImageReveal className="aspect-4/3 lg:relative lg:aspect-auto lg:min-h-[44rem]">
-        <Photo name="reception-1" sizes="(min-width: 64rem) 50vw, 100vw" className="h-full w-full lg:absolute lg:inset-0" />
-      </ImageReveal>
     </section>
   )
 }

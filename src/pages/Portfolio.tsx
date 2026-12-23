@@ -1,18 +1,22 @@
 import { useSearchParams } from 'react-router'
-import { ProjectCta } from '@/components/sections/ProjectCta'
-import { PageIntro } from '@/components/sections/PageIntro'
 import { ProjectGrid } from '@/components/portfolio/ProjectGrid'
-import { business } from '@/data/business'
+import { PageIntro } from '@/components/sections/PageIntro'
+import { ProjectCta } from '@/components/sections/ProjectCta'
 import { projectCategories, projects, type ProjectCategory } from '@/data/projects'
 import { useHydrated } from '@/hooks/useHydrated'
 import { cx } from '@/lib/cx'
+
+const hasCompleted = projects.some((p) => !p.sample)
 
 export default function Portfolio() {
   const [params, setParams] = useSearchParams()
   const hydrated = useHydrated()
   const requested = hydrated ? params.get('category') : null
   const active = projectCategories.find((c) => c === requested) ?? null
-  const shown = active ? projects.filter((p) => p.category === active) : projects
+  const inCategory = (category: ProjectCategory | null) => (category ? projects.filter((p) => p.category === category) : projects)
+  const shown = inCategory(active)
+  const completed = shown.filter((p) => !p.sample)
+  const demonstrations = shown.filter((p) => p.sample)
   const choose = (category: ProjectCategory | null) => setParams(category ? { category } : {}, { replace: true, preventScrollReset: true })
 
   return (
@@ -20,14 +24,13 @@ export default function Portfolio() {
       <PageIntro
         title="Portfolio"
         text={
-          business.showPlaceholderNotices
-            ? 'A preview of how completed work will be presented. Every entry below is a sample with stock photography, ready to be replaced with genuine Mohsin Furniture projects.'
-            : 'Furniture, fitted joinery and architectural woodwork for homes and commercial spaces.'
+          hasCompleted
+            ? 'Furniture, fitted joinery and architectural woodwork for homes and commercial spaces.'
+            : 'These are demonstration projects with stock photography. They show how completed work will be presented, and none of them were made by Mohsin Furniture.'
         }
       />
-      <section className="shell pb-[clamp(4rem,7.5vw,7.5rem)]" aria-labelledby="projects-title">
-        <h2 id="projects-title" className="sr-only">Projects</h2>
-        <div role="group" aria-label="Filter by category" className="mb-10 flex flex-wrap gap-2 border-t border-line pt-6">
+      <div className="shell pb-[clamp(4rem,7.5vw,7.5rem)]">
+        <div role="group" aria-label="Filter by category" className="mb-8 flex flex-wrap gap-x-7 border-y border-line lg:mb-12 lg:gap-x-10">
           {[null, ...projectCategories].map((category) => (
             <button
               key={category ?? 'all'}
@@ -35,21 +38,31 @@ export default function Portfolio() {
               aria-pressed={active === category}
               onClick={() => choose(category)}
               className={cx(
-                'min-h-11 border px-4 text-[0.9375rem] font-semibold transition-colors duration-300',
-                active === category ? 'border-walnut bg-walnut text-cream' : 'border-line text-walnut hover:border-walnut',
+                '-mb-px min-h-12 border-b-2 font-semibold transition-colors duration-300 lg:min-h-14',
+                active === category ? 'border-gold-deep text-walnut' : 'border-transparent text-muted-deep hover:text-walnut',
               )}
             >
-              {category ?? 'All'}
+              {category ?? 'All'}<span className="ml-1.5 text-sm font-normal">{inCategory(category).length}</span>
             </button>
           ))}
         </div>
         <p className="sr-only" role="status">{shown.length} projects shown</p>
-        {shown.length ? (
-          <ProjectGrid key={active ?? 'all'} projects={shown} />
-        ) : (
-          <p className="py-16 text-center text-muted-deep">No projects in this category yet.</p>
+
+        {completed.length > 0 && (
+          <section aria-labelledby="completed-title">
+            <h2 id="completed-title" className="sr-only">Completed projects</h2>
+            <ProjectGrid key={active ?? 'all'} projects={completed} />
+          </section>
         )}
-      </section>
+        {demonstrations.length > 0 && (
+          <section aria-labelledby="demonstration-title" className={cx(completed.length > 0 && 'mt-20 border-t border-line pt-12')}>
+            <h2 id="demonstration-title" className={hasCompleted ? 'mb-8 text-title text-walnut' : 'sr-only'}>Demonstration projects</h2>
+            {hasCompleted && <p className="-mt-4 mb-8 text-muted-deep">Stock photography, not work by Mohsin Furniture.</p>}
+            <ProjectGrid key={active ?? 'all'} projects={demonstrations} />
+          </section>
+        )}
+        {!shown.length && <p className="py-16 text-center text-muted-deep">No projects in this category yet.</p>}
+      </div>
       <ProjectCta />
     </>
   )

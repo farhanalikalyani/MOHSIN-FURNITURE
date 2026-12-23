@@ -239,12 +239,12 @@ const pick = (id: string): HomeService => {
 
 /** The homepage shows eight entries: TV units and wall panels are combined. */
 export const homeServices: HomeService[] = [
-  { ...pick('interior-woodwork'), photo: 'living-panelling' },
-  pick('kitchen-cabinets'),
+  { ...pick('interior-woodwork'), photo: 'curve-2' },
+  { ...pick('kitchen-cabinets'), photo: 'kitchen-dark-1' },
   pick('wardrobes'),
   pick('custom-furniture'),
-  { ...pick('tv-units'), title: 'TV Units and Wall Panels', summary: 'Media walls and panelling, designed as one surface.' },
-  pick('wooden-doors'),
-  { ...pick('commercial-woodwork'), photo: 'office-1' },
+  { ...pick('tv-units'), title: 'TV Units and Wall Panels', summary: 'Media walls and panelling, designed as one surface.', photo: 'living-panelling' },
+  { ...pick('wooden-doors'), photo: 'door-hallway' },
+  { ...pick('commercial-woodwork'), photo: 'plaza-slats' },
   pick('furniture-repair'),
 ]

@@ -1,3 +1,4 @@
+import type { ComparisonData } from '@/components/common/Comparison'
 import type { PhotoName } from './photos'
 
 export const projectCategories = ['Residential', 'Commercial', 'Kitchens', 'Furniture', 'Interior Woodwork'] as const
@@ -11,7 +12,13 @@ export interface Project {
   description: string
   /** First photo is the cover. */
   photos: PhotoName[]
+  /** Shown beside the description: setting, location, year, timber, size and so on. */
   details: { label: string; value: string }[]
+  /**
+   * Optional slider between two pictures taken from the same position, such as
+   * before and after a renovation. Both names must exist in /photos.
+   */
+  comparison?: ComparisonData
   /**
    * true = demonstration entry with stock photography. It is labelled on the
    * site and hidden from search engines. Set to false for genuine projects.
@@ -34,13 +41,19 @@ export const projects: Project[] = [
     description:
       'This entry shows how a kitchen project will be presented: the overall room first, then the view from the living space, with the materials and scope listed alongside.',
     photos: ['kitchen-walnut-1', 'kitchen-walnut-2'],
+    comparison: {
+      before: 'kitchen-walnut-drawing',
+      after: 'kitchen-walnut-1',
+      beforeLabel: 'Drawing',
+      afterLabel: 'Finished',
+      note: 'Demonstration of the comparison tool. The drawing was traced from the stock photograph; neither shows our work.',
+    },
     details: [
       { label: 'Setting', value: 'Open-plan home' },
       { label: 'Woodwork shown', value: 'Tall units, wall units, island' },
       { label: 'Finish shown', value: 'Walnut with matched grain' },
     ],
     sample: true,
-    featured: true,
   },
   {
     slug: 'sample-reception-lobby',
@@ -50,12 +63,20 @@ export const projects: Project[] = [
     description:
       'This entry shows how a commercial lobby will be presented, with the reception, wall treatment and circulation space documented together for architects and developers.',
     photos: ['reception-1', 'reception-2', 'lift-lobby'],
+    comparison: {
+      before: 'reception-drawing',
+      after: 'reception-1',
+      beforeLabel: 'Drawing',
+      afterLabel: 'Finished',
+      note: 'Demonstration of the comparison tool. The drawing was traced from the stock photograph; neither shows our work.',
+    },
     details: [
       { label: 'Setting', value: 'Building lobby' },
       { label: 'Woodwork shown', value: 'Slatted wall, screens, counter surround' },
       { label: 'Finish shown', value: 'Dark-stained timber' },
     ],
     sample: true,
+    featured: true,
   },
   {
     slug: 'sample-curved-stair',
@@ -86,7 +107,6 @@ export const projects: Project[] = [
       { label: 'Finish shown', value: 'Dark walnut' },
     ],
     sample: true,
-    featured: true,
   },
   {
     slug: 'sample-media-wall',

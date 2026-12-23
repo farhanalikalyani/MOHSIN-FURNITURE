@@ -30,7 +30,7 @@ const pages: Record<string, PageMeta> = {
   '/commercial': {
     title: 'Commercial Woodwork and Fit-Out Joinery | Mohsin Furniture',
     description:
-      'Woodwork for plazas, offices, retail and corporate interiors. Send drawings or a brief to discuss a commercial project with Mohsin Furniture.',
+      'Woodwork for plazas, offices and retail. Guidance for owners, architects, designers and contractors, and a project enquiry form.',
   },
   '/portfolio': {
     title: 'Portfolio | Mohsin Furniture',

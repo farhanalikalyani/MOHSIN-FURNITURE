@@ -26,7 +26,7 @@ export interface Business {
   mapLink: string
   siteUrl: string
   social: SocialLink[]
-  enquiry: { endpoint: string; acceptsAttachments: boolean }
+  enquiry: { endpoint: string; extraFields: Record<string, string>; acceptsAttachments: boolean }
   showPlaceholderNotices: boolean
 }
 
@@ -62,6 +62,9 @@ export const business: Business = {
     // Any form service or API that accepts a POST and answers 2xx.
     // While empty, enquiries go through WhatsApp instead.
     endpoint: '',
+    // Extra values some services ask for, such as { access_key: '...' } for
+    // Web3Forms. These are visible to visitors, so never put a private key here.
+    extraFields: {},
     // Turn on only if the endpoint accepts multipart file uploads.
     acceptsAttachments: false,
   },

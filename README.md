@@ -16,15 +16,16 @@ React, Vite, TypeScript, Tailwind CSS, Framer Motion, React Router. Every page i
 
 1. **Business details:** `src/data/business.ts`. Fill in phone, WhatsApp, email, address, hours, map and social links. Empty fields show as "to be added" and stay out of structured data.
 2. **Enquiries:** same file.
-   - Set `whatsapp` and both forms open a WhatsApp chat with the enquiry written out.
-   - Set `enquiry.endpoint` to a form service or API and forms are sent there instead. Set `acceptsAttachments` to `true` only if it accepts multipart uploads; that turns on the file field in the commercial form.
+   - Set `whatsapp` and both forms open a WhatsApp chat with the enquiry written out. It also turns on the WhatsApp button on every page.
+   - Set `enquiry.endpoint` to a form service or API and forms are sent there instead. Set `acceptsAttachments` to `true` only if it accepts multipart uploads; otherwise only the file names are sent, and the form says so. Some services need an extra public value such as an access key: put it in `enquiry.extraFields`.
    - With neither set, visitors are told clearly that the enquiry was not sent.
 3. **Photos:** overwrite a file in `photos/` keeping its name, update its description in `src/data/photos.ts`, then run `npm run images`. `photos/grade.json` tones down the colour of some stock photos so they sit together: delete the line for any photo you replace with your own. To add a photo, put it in `photos/`, run the command, then add its description.
-4. **Projects:** `src/data/projects.ts`. Replace each sample and set `sample: false`. Samples carry a visible label and a `noindex` tag, and are left out of the sitemap.
+4. **Projects:** `src/data/projects.ts`. Replace each sample and set `sample: false`. Completed and demonstration projects are then listed separately. Add `comparison` to a project for a before and after slider. Samples carry a visible label and a `noindex` tag, and are left out of the sitemap.
 5. **Services:** `src/data/services.ts`. The list is provisional. Each entry gets its own page at `/services/<id>`, and the forms, footer and sitemap follow the list.
-6. **Other copy:** `src/data/content.ts`, `src/pages/About.tsx`, `src/pages/Commercial.tsx`.
-7. **Logo:** `src/components/common/Logo.tsx` and `public/favicon.svg`.
-8. When everything is genuine, set `showPlaceholderNotices: false` in `business.ts`.
+6. **Reviews:** `src/data/testimonials.ts`. Genuine reviews only. The homepage section appears once there is one.
+7. **Other copy:** `src/data/content.ts` (materials, commercial roles, process), `src/pages/About.tsx`, `src/pages/Commercial.tsx`.
+8. **Logo:** `src/components/common/Logo.tsx` and `public/favicon.svg`.
+9. When everything is genuine, set `showPlaceholderNotices: false` in `business.ts`.
 
 ## Deploying
 

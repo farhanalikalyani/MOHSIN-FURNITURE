@@ -1,20 +1,24 @@
 import { CommercialFeature } from '@/components/sections/CommercialFeature'
+import { Experience } from '@/components/sections/Experience'
 import { HomeHero } from '@/components/sections/HomeHero'
-import { ProcessLine } from '@/components/sections/ProcessLine'
+import { Materials } from '@/components/sections/Materials'
+import { ProcessFeature } from '@/components/sections/ProcessFeature'
 import { ProjectCta } from '@/components/sections/ProjectCta'
 import { ServicesStage } from '@/components/sections/ServicesStage'
-import { Statement } from '@/components/sections/Statement'
+import { Testimonials } from '@/components/sections/Testimonials'
 import { WorkStrip } from '@/components/sections/WorkStrip'
 
 export default function Home() {
   return (
     <>
       <HomeHero />
-      <Statement />
-      <WorkStrip />
+      <Experience />
       <ServicesStage />
+      <WorkStrip />
       <CommercialFeature />
-      <ProcessLine />
+      <Materials />
+      <ProcessFeature />
+      <Testimonials />
       <ProjectCta />
     </>
   )

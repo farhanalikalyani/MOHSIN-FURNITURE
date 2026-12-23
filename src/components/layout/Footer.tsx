@@ -4,6 +4,7 @@ import { Pending } from '@/components/common/Notices'
 import { business } from '@/data/business'
 import { footerNav } from '@/data/navigation'
 import { services } from '@/data/services'
+import { cx } from '@/lib/cx'
 import { fullAddress, hasWhatsApp, phoneUrl, whatsAppUrl } from '@/lib/contact'
 
 const linkClass = 'inline-block py-1.5 text-cream/75 transition-colors duration-300 hover:text-cream'
@@ -67,11 +68,11 @@ export function Footer() {
       </div>
 
       <div className="border-t border-line-dark">
-        <div className="shell flex flex-col gap-3 py-7 text-sm text-cream/70 lg:flex-row lg:justify-between lg:gap-10">
+        <div className={cx('shell flex flex-col gap-3 pt-7 text-sm text-cream/70 lg:flex-row lg:justify-between lg:gap-10', hasWhatsApp() ? 'pb-24' : 'pb-7')}>
           <p>&copy; {new Date().getFullYear()} {business.name}. All rights reserved.</p>
           {business.showPlaceholderNotices && (
             <p className="max-w-2xl">
-              Preview version. Photography is illustrative, portfolio entries are samples, and contact details and services are awaiting confirmation.
+              Preview version. Photography is illustrative, portfolio entries are demonstrations, and contact details and services are awaiting confirmation.
             </p>
           )}
         </div>

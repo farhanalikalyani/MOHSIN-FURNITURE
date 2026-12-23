@@ -122,29 +122,3 @@ export function StageDrawing({ stage, className }: { stage: number; className?: 
     </DrawingFrame>
   )
 }
-
-const slats = Array.from({ length: 27 }, (_, i) => 72 + i * 18)
-
-/** Elevation of a slatted reception wall and counter, in the style of a shop drawing. */
-export function ReceptionElevation({ className }: { className?: string }) {
-  return (
-    <DrawingFrame viewBox="0 0 640 470" label="Line drawing of a reception counter in front of a slatted timber wall" className={className}>
-      <Line d="M24 410H616" width={1.6} />
-      <Line d={rect(60, 90, 500, 320)} delay={0.1} />
-      <Line d={slats.map((x) => `M${x} 90V410`).join('')} delay={0.3} width={0.9} />
-      <Line d="M250 90v66M320 90v66M390 90v66M240 156h20v34h-20zM310 156h20v34h-20zM380 156h20v34h-20z" delay={0.6} fill="var(--drawing-fill, var(--color-ink))" />
-      <Line d={rect(150, 290, 340, 120)} delay={0.7} fill="var(--drawing-fill, var(--color-ink))" width={1.6} />
-      <Line d={rect(138, 276, 364, 14)} delay={0.8} fill="var(--drawing-fill, var(--color-ink))" width={1.6} />
-      <Line d="M166 306h308v88H166z" delay={1} width={0.9} />
-      <Line d="M60 52H560M60 42v22M150 46v12M490 46v12M560 42v22" delay={1.1} stroke={GOLD} width={1.4} />
-      <Line d="M600 90V410M590 90h22M594 276h14M590 410h22" delay={1.2} stroke={GOLD} width={1.4} />
-      <Fade delay={1.5}>
-        <g fill="currentColor" fontSize={15} fontFamily="var(--font-sans)" className="max-sm:hidden">
-          <text x={60} y={30}>Slatted wall</text>
-          <text x={320} y={354} textAnchor="middle">Counter</text>
-          <text x={60} y={440}>Finished floor</text>
-        </g>
-      </Fade>
-    </DrawingFrame>
-  )
-}

@@ -3,6 +3,7 @@ import { m } from 'framer-motion'
 import { Outlet, useLocation } from 'react-router'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { getMeta, normalisePath } from '@/lib/seo'
+import { WhatsAppButton } from '@/components/common/WhatsAppButton'
 import { Footer } from './Footer'
 import { Header } from './Header'
 
@@ -43,6 +44,7 @@ export function Layout() {
         </PageFade>
       </main>
       <Footer />
+      <WhatsAppButton path={path} />
     </>
   )
 }

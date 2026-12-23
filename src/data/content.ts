@@ -59,25 +59,66 @@ export const commercialAreas: CommercialArea[] = [
   { title: 'Commercial furniture', items: 'Executive desks, conference tables, benches and seating', photo: 'fluted-desk' },
 ]
 
-export const tenderPack = {
-  withDrawings: [
-    'Plans, elevations and joinery details',
-    'Finish schedule or material references',
-    'Quantities or a bill of quantities',
-    'Fire, access or building requirements',
-    'Programme dates and site access hours',
-  ],
-  withoutDrawings: [
-    'What the space is and who uses it',
-    'Rough dimensions or a marked-up photo',
-    'Images of interiors you like',
-    'The opening or handover date you need',
-  ],
-}
-
 export const commercialSteps = [
   { title: 'Scope review', text: 'We read the drawings or brief, list what is included, and send back questions.', receive: 'A list of queries and assumptions' },
   { title: 'Quotation', text: 'Materials, finishes and quantities are priced against the agreed scope.', receive: 'A written quotation' },
   { title: 'Drawings and samples', text: 'Details and finishes are confirmed with you or your architect before production.', receive: 'Details and finishes to approve' },
   { title: 'Production and installation', text: 'Work is made in the workshop, then installed in sequence with the other trades.', receive: 'Installed work, checked together' },
 ]
+
+export interface Material {
+  title: string
+  text: string
+  photo: PhotoName
+}
+
+export const materials: Material[] = [
+  { title: 'Solid timber', text: 'For anything held, leaned on or refinished later: tables, chairs, frames and handrails. It moves with the seasons, so the joints have to allow for it.', photo: 'timber-chair' },
+  { title: 'Veneer on stable board', text: 'For wide doors, panelling and curves, where solid timber would cup or crack. The grain can run unbroken across a whole wall.', photo: 'curve-3' },
+  { title: 'Hardware', text: 'Hinges, runners and handles take the daily wear. They are chosen for the weight of the door or drawer, then for looks.', photo: 'door-handle-detail' },
+  { title: 'Finish', text: 'Oil can be repaired in place and shows the grain. Lacquer resists marks and suits kitchens and counters.', photo: 'door-panel-detail' },
+]
+
+export interface CommercialRole {
+  id: string
+  title: string
+  /** Used on the enquiry button: "Start an enquiry as ...". */
+  as: string
+  matters: string
+  send: string[]
+}
+
+/** Who commercial enquiries come from, what usually matters to them and what helps us reply. */
+export const commercialRoles: CommercialRole[] = [
+  {
+    id: 'plaza-owner', title: 'Plaza owners', as: 'a plaza owner',
+    matters: 'Lobbies, corridors and lift surrounds are what every tenant and visitor sees. They work best planned as one scheme, with materials that repeat from floor to floor and can be repaired.',
+    send: ['Floor plans or photos of the shared areas', 'Which floors and entrances are included', 'When each area can be closed for work', 'Your opening or handover date'],
+  },
+  {
+    id: 'construction-company', title: 'Construction companies', as: 'a construction company',
+    matters: 'Joinery arrives late in the programme and depends on finished walls, floors and services. The earlier the woodwork is measured and scheduled, the fewer surprises at the end.',
+    send: ['Drawings and bill of quantities', 'The current programme', 'Site access, storage and lifting limits', 'Who signs off samples and drawings'],
+  },
+  {
+    id: 'architect', title: 'Architects', as: 'an architect',
+    matters: 'A drawn detail has to survive real material sizes, tolerances and fixings. Questions about joints, edges and setting out belong before production, while they are still cheap to answer.',
+    send: ['Plans, elevations and joinery details', 'Finish schedule or material references', 'Fire, access or building requirements', 'The project stage and expected dates'],
+  },
+  {
+    id: 'interior-designer', title: 'Interior designers', as: 'an interior designer',
+    matters: 'Colour, grain and proportion carry the scheme. Agreeing them on a physical sample avoids relying on a screen or a small swatch.',
+    send: ['Reference images or a mood board', 'Furniture layout and key dimensions', 'Timber, colour and finish preferences', 'The date you need samples by'],
+  },
+  {
+    id: 'contractor', title: 'Contractors', as: 'a contractor',
+    matters: 'The gaps between trades cause the trouble: who fixes the backing, who cuts for the sockets, who makes good. A clear scope line settles it before work starts.',
+    send: ['The woodwork package and its boundaries', 'Measured openings, or when they will be ready', 'Trades working alongside', 'Delivery access and working hours'],
+  },
+  {
+    id: 'office-retail', title: 'Offices and retail', as: 'an office or retail business',
+    matters: 'Every day of disruption has a cost. Knowing how staff and customers use the space, and when it can be closed, shapes both the design and the order of work.',
+    send: ['Rough dimensions and photos of the space', 'How staff and customers use it', 'What has to stay open during the work', 'Your target opening or moving date'],
+  },
+]
+export const findRole = (id: string | null) => commercialRoles.find((role) => role.id === id)

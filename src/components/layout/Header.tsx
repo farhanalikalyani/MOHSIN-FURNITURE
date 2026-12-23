@@ -37,7 +37,7 @@ export function Header({ overlay }: { overlay: boolean }) {
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex gap-7 xl:gap-9">
+          <ul className="flex gap-5 xl:gap-8">
             {mainNav.map((item) => (
               <li key={item.to}>
                 <NavLink to={item.to} end={item.to === '/'} className="group relative block py-3 text-[0.9375rem] font-medium">
@@ -121,9 +121,9 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
                 <X aria-hidden size={26} strokeWidth={1.5} />
               </button>
             </div>
-            <nav aria-label="Mobile" className="shell flex-1 py-6">
+            <nav aria-label="Mobile" className="shell flex-1 py-4">
               <ul>
-                {[...mainNav.slice(0, 5), { label: 'Our Process', to: '/process' }, mainNav[5]].map((item, i) => (
+                {mainNav.map((item, i) => (
                   <m.li
                     key={item.to}
                     className="border-b border-line-dark"
@@ -135,7 +135,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
                       to={item.to}
                       end={item.to === '/'}
                       onClick={onClose}
-                      className={({ isActive }) => cx('block py-3.5 font-display text-[1.875rem] leading-tight', isActive && 'text-gold')}
+                      className={({ isActive }) => cx('flex min-h-14 items-center py-2.5 font-display text-[1.875rem] leading-tight', isActive && 'text-gold')}
                     >
                       {item.label}
                     </NavLink>
@@ -146,6 +146,9 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
             <div className="shell pb-8">
               <ButtonLink to="/contact#enquiry" onClick={onClose} arrow className="w-full">
                 Request a Quote
+              </ButtonLink>
+              <ButtonLink to="/commercial#enquiry" onClick={onClose} variant="outline-light" className="mt-3 w-full">
+                Commercial enquiry
               </ButtonLink>
               {(business.phone || hasWhatsApp()) && (
                 <div className="mt-3 flex justify-center gap-8 font-semibold">

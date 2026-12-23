@@ -38,3 +38,5 @@ Stock placeholders from Unsplash. The ID identifies the original image on images
 | curve-3.jpg | photo-1766445318570-1dc4bf3f5d79 |
 
 panelled-lounge.jpg is cropped.
+
+`kitchen-walnut-drawing` and `reception-drawing` are line drawings traced from `kitchen-walnut-1` and `reception-1` with `scripts/trace-photo.mjs`. They are demonstrations, not design drawings by Mohsin Furniture.

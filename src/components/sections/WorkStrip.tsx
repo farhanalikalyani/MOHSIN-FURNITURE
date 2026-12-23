@@ -33,12 +33,12 @@ export function WorkStrip() {
   }
 
   return (
-    <section aria-labelledby="work-title" className="overflow-hidden pb-[clamp(4rem,7.5vw,7.5rem)]">
+    <section aria-labelledby="work-title" className="section overflow-hidden">
       <div className="shell flex items-end justify-between gap-8">
         <div>
           <h2 id="work-title" className="text-title text-walnut">Selected work</h2>
           {business.showPlaceholderNotices && featuredProjects.some((p) => p.sample) && (
-            <p className="mt-2 text-muted-deep">Sample entries with stock photography, until genuine projects are added.</p>
+            <p className="mt-2 text-muted-deep">Demonstration projects with stock photography, until genuine work is added.</p>
           )}
         </div>
         <div className="hidden gap-2 sm:flex">
@@ -68,7 +68,7 @@ export function WorkStrip() {
               </span>
               <span className="mt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-0.5">
                 <span className="label text-walnut">{project.name}</span>
-                <span className="text-sm text-muted-deep">{project.category}{project.sample && ', sample'}</span>
+                <span className="text-sm text-muted-deep">{project.category}{project.sample && ', demonstration'}</span>
               </span>
             </Link>
           </li>

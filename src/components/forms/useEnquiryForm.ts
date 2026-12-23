@@ -16,6 +16,7 @@ export function useEnquiryForm(heading: string, rules: FieldRule[]) {
   const [files, setFiles] = useState<File[]>([])
   const [status, setStatus] = useState<EnquiryStatus>('idle')
   const [message, setMessage] = useState('')
+  const [sentFiles, setSentFiles] = useState<string[]>([])
   const formRef = useRef<HTMLFormElement>(null)
 
   const set = (name: string, value: string) => {
@@ -32,18 +33,23 @@ export function useEnquiryForm(heading: string, rules: FieldRule[]) {
     onChange: (event: { target: { value: string } }) => set(name, event.target.value),
   })
 
+  /** Validates part of the form and moves focus to the first problem. */
+  const check = (some: FieldRule[]) => {
+    const found = validate(some, values)
+    setErrors(found)
+    const first = some.find((rule) => found[rule.name])
+    if (first) formRef.current?.querySelector<HTMLElement>(`#${first.name}`)?.focus()
+    return !first
+  }
+
   const submit = async (event: FormEvent) => {
     event.preventDefault()
     if (status === 'sending') return
-    const found = validate(rules, values)
-    setErrors(found)
-    const firstInvalid = rules.find((rule) => found[rule.name])
-    if (firstInvalid) {
-      formRef.current?.querySelector<HTMLElement>(`#${firstInvalid.name}`)?.focus()
-      return
-    }
-    const text = composeMessage(heading, rules, values)
+    if (!check(rules)) return
+    const text = composeMessage(heading, rules, values, files)
     setMessage(text)
+    setSentFiles(files.map((file) => file.name))
+    if (values.website) return setStatus('failed')
     const channel = enquiryChannel()
     if (channel === 'none') return setStatus('unavailable')
     if (channel === 'whatsapp') {
@@ -61,5 +67,5 @@ export function useEnquiryForm(heading: string, rules: FieldRule[]) {
     }
   }
 
-  return { values, errors, files, setFiles, status, message, set, field, submit, formRef }
+  return { values, errors, files, setFiles, status, message, sentFiles, set, field, check, submit, formRef }
 }
