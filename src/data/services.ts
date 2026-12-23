@@ -237,14 +237,14 @@ const pick = (id: string): HomeService => {
   return { title: service.title, summary: service.summary, photo: service.photo, serviceId: service.id }
 }
 
-/** The homepage shows eight entries: TV units and wall panels are combined. */
+/** The eight services on the homepage, in order. Repair is listed on the services page. */
 export const homeServices: HomeService[] = [
-  { ...pick('interior-woodwork'), photo: 'curve-2' },
+  pick('custom-furniture'),
   { ...pick('kitchen-cabinets'), photo: 'kitchen-dark-1' },
   pick('wardrobes'),
-  pick('custom-furniture'),
-  { ...pick('tv-units'), title: 'TV Units and Wall Panels', summary: 'Media walls and panelling, designed as one surface.', photo: 'living-panelling' },
   { ...pick('wooden-doors'), photo: 'door-hallway' },
+  { ...pick('tv-units'), photo: 'living-panelling' },
+  pick('wall-panels'),
+  { ...pick('interior-woodwork'), photo: 'curve-2' },
   { ...pick('commercial-woodwork'), photo: 'plaza-slats' },
-  pick('furniture-repair'),
 ]

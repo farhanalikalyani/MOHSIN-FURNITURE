@@ -1,7 +1,7 @@
 import type { ComparisonData } from '@/components/common/Comparison'
 import type { PhotoName } from './photos'
 
-export const projectCategories = ['Residential', 'Commercial', 'Kitchens', 'Furniture', 'Interior Woodwork'] as const
+export const projectCategories = ['Residential', 'Commercial', 'Kitchen', 'Furniture', 'Interior Woodwork'] as const
 export type ProjectCategory = (typeof projectCategories)[number]
 
 export interface Project {
@@ -12,7 +12,13 @@ export interface Project {
   description: string
   /** First photo is the cover. */
   photos: PhotoName[]
-  /** Shown beside the description: setting, location, year, timber, size and so on. */
+  /** Area or city, once the client agrees to it being shown. */
+  location?: string
+  /** What the job covered, such as "Reception, corridor and 12 doors". */
+  scope?: string
+  /** Service ids from services.ts. Each one links to its service page. */
+  services: string[]
+  /** Anything else shown beside the description: setting, year, timber, size and so on. */
   details: { label: string; value: string }[]
   /**
    * Optional slider between two pictures taken from the same position, such as
@@ -36,7 +42,7 @@ export const projects: Project[] = [
   {
     slug: 'sample-walnut-kitchen',
     name: 'Walnut Kitchen and Island',
-    category: 'Kitchens',
+    category: 'Kitchen',
     summary: 'A full wall of walnut cabinetry facing a stone-topped island.',
     description:
       'This entry shows how a kitchen project will be presented: the overall room first, then the view from the living space, with the materials and scope listed alongside.',
@@ -45,9 +51,10 @@ export const projects: Project[] = [
       before: 'kitchen-walnut-drawing',
       after: 'kitchen-walnut-1',
       beforeLabel: 'Drawing',
-      afterLabel: 'Finished',
+      afterLabel: 'Finished room',
       note: 'Demonstration of the comparison tool. The drawing was traced from the stock photograph; neither shows our work.',
     },
+    services: ['kitchen-cabinets'],
     details: [
       { label: 'Setting', value: 'Open-plan home' },
       { label: 'Woodwork shown', value: 'Tall units, wall units, island' },
@@ -67,9 +74,10 @@ export const projects: Project[] = [
       before: 'reception-drawing',
       after: 'reception-1',
       beforeLabel: 'Drawing',
-      afterLabel: 'Finished',
+      afterLabel: 'Finished room',
       note: 'Demonstration of the comparison tool. The drawing was traced from the stock photograph; neither shows our work.',
     },
+    services: ['commercial-woodwork', 'wall-panels'],
     details: [
       { label: 'Setting', value: 'Building lobby' },
       { label: 'Woodwork shown', value: 'Slatted wall, screens, counter surround' },
@@ -86,6 +94,7 @@ export const projects: Project[] = [
     description:
       'This entry shows how complex interior woodwork will be presented, with wide views for the form and closer views for the joints and lighting.',
     photos: ['curve-1', 'curve-2', 'curve-3'],
+    services: ['interior-woodwork', 'wall-panels'],
     details: [
       { label: 'Setting', value: 'Public interior' },
       { label: 'Woodwork shown', value: 'Curved cladding, slatted balustrade' },
@@ -101,6 +110,7 @@ export const projects: Project[] = [
     description:
       'This entry shows how a single furniture piece will be presented, with the whole piece in its setting and the key dimensions and materials alongside.',
     photos: ['fluted-desk'],
+    services: ['custom-furniture'],
     details: [
       { label: 'Setting', value: 'Private office' },
       { label: 'Woodwork shown', value: 'Freestanding desk' },
@@ -116,6 +126,7 @@ export const projects: Project[] = [
     description:
       'This entry shows how a residential feature wall will be presented, including lighting, shelving and the way the panels meet the ceiling and floor.',
     photos: ['media-wall', 'panelled-lounge'],
+    services: ['tv-units', 'wall-panels'],
     details: [
       { label: 'Setting', value: 'Living room' },
       { label: 'Woodwork shown', value: 'Wall panels, shelving, media unit' },
@@ -132,6 +143,7 @@ export const projects: Project[] = [
     description:
       'This entry shows how an office fit-out will be presented, moving from the main room to the screens, storage and individual workstations.',
     photos: ['office-1', 'office-2', 'office-3', 'office-4'],
+    services: ['commercial-woodwork', 'interior-woodwork'],
     details: [
       { label: 'Setting', value: 'Office' },
       { label: 'Woodwork shown', value: 'Curved storage, framed screens, ceilings' },
@@ -147,6 +159,7 @@ export const projects: Project[] = [
     summary: 'A chair defined by its joints and its silhouette.',
     description: 'This entry shows how a small piece will be presented: one strong photograph and a short description.',
     photos: ['timber-chair'],
+    services: ['custom-furniture'],
     details: [
       { label: 'Setting', value: 'Dining' },
       { label: 'Woodwork shown', value: 'Solid timber chair' },
@@ -157,11 +170,12 @@ export const projects: Project[] = [
   {
     slug: 'sample-dark-kitchen',
     name: 'Dark Timber Kitchen',
-    category: 'Kitchens',
+    category: 'Kitchen',
     summary: 'Tall dark units balanced by pale stone and white wall cabinets.',
     description:
       'This entry shows how a compact kitchen will be presented, with the full elevation, the working side and the junction between timber and stone.',
     photos: ['kitchen-dark-1', 'kitchen-dark-2', 'kitchen-dark-3'],
+    services: ['kitchen-cabinets'],
     details: [
       { label: 'Setting', value: 'Apartment' },
       { label: 'Woodwork shown', value: 'Tall units, base units, island' },
@@ -177,6 +191,7 @@ export const projects: Project[] = [
     description:
       'This entry shows how a door will be presented, with close photography of the panels, mouldings and handle.',
     photos: ['door-panel-detail', 'door-handle-detail'],
+    services: ['wooden-doors'],
     details: [
       { label: 'Setting', value: 'Entrance' },
       { label: 'Woodwork shown', value: 'Panelled door, mouldings' },
@@ -192,6 +207,7 @@ export const projects: Project[] = [
     description:
       'This entry shows how fitted storage will be presented, with the full layout first and a comparison with a closed, full-height design.',
     photos: ['wardrobe-walk-in', 'wardrobe-bedroom'],
+    services: ['wardrobes'],
     details: [
       { label: 'Setting', value: 'Bedroom suite' },
       { label: 'Woodwork shown', value: 'Shelving, drawers, hanging space' },

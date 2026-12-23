@@ -42,7 +42,7 @@ export function RoleGuide() {
             tabIndex={active === role.id ? 0 : -1}
             onClick={() => setActive(role.id)}
             className={cx(
-              'min-h-14 border-b py-3 text-left font-semibold leading-snug transition-colors duration-300 lg:py-4 lg:font-display lg:text-heading lg:font-medium',
+              'min-h-14 border-b py-3 text-left font-semibold leading-snug transition-colors duration-300 lg:py-2.5 lg:font-display lg:text-[1.625rem] lg:font-medium',
               active === role.id ? 'border-gold-deep text-walnut' : 'border-line text-muted-deep hover:text-walnut',
             )}
           >

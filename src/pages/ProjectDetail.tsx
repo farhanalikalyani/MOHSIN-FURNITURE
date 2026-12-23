@@ -8,6 +8,7 @@ import { ImageReveal } from '@/components/common/Reveal'
 import { Lightbox } from '@/components/portfolio/Lightbox'
 import { photoAlt, type PhotoName } from '@/data/photos'
 import { findProject, projects } from '@/data/projects'
+import { findService } from '@/data/services'
 import { cx } from '@/lib/cx'
 import NotFound from './NotFound'
 
@@ -18,6 +19,13 @@ export default function ProjectDetail() {
   if (!project) return <NotFound />
   const next = projects[(projects.indexOf(project) + 1) % projects.length]
   const [cover, ...more] = project.photos
+  const services = project.services.map(findService).filter((s) => s !== undefined)
+  const facts = [
+    { label: 'Category', value: project.category },
+    ...(project.location ? [{ label: 'Location', value: project.location }] : []),
+    ...(project.scope ? [{ label: 'Scope', value: project.scope }] : []),
+    ...project.details,
+  ]
   const enquiry = `/${project.category === 'Commercial' ? 'commercial' : 'contact'}?project=${project.slug}#enquiry`
 
   const enlarge = (photo: PhotoName, className: string, picture: ReactNode) => (
@@ -51,12 +59,22 @@ export default function ProjectDetail() {
           <ButtonLink to={enquiry} variant="dark" arrow className="mt-8 max-sm:w-full">Discuss a similar project</ButtonLink>
         </div>
         <dl className="self-start border-t border-line lg:col-span-5">
-          {[{ label: 'Category', value: project.category }, ...project.details].map((item) => (
+          {facts.map((item) => (
             <div key={item.label} className="grid grid-cols-[9rem_1fr] gap-4 border-b border-line py-4 text-[0.9375rem]">
               <dt className="text-muted-deep">{item.label}</dt>
               <dd className="font-semibold text-walnut">{item.value}</dd>
             </div>
           ))}
+          {services.length > 0 && (
+            <div className="grid grid-cols-[9rem_1fr] gap-4 border-b border-line py-4 text-[0.9375rem]">
+              <dt className="text-muted-deep">{project.sample ? 'Related services' : 'Services provided'}</dt>
+              <dd className="-my-2 flex flex-col items-start font-semibold text-walnut">
+                {services.map((service) => (
+                  <Link key={service.id} to={`/services/${service.id}`} className="py-2 underline decoration-gold decoration-1 underline-offset-4 transition-colors duration-300 hover:text-gold-deep">{service.title}</Link>
+                ))}
+              </dd>
+            </div>
+          )}
         </dl>
       </div>
 

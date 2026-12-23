@@ -116,9 +116,19 @@ export const commercialRoles: CommercialRole[] = [
     send: ['The woodwork package and its boundaries', 'Measured openings, or when they will be ready', 'Trades working alongside', 'Delivery access and working hours'],
   },
   {
-    id: 'office-retail', title: 'Offices and retail', as: 'an office or retail business',
-    matters: 'Every day of disruption has a cost. Knowing how staff and customers use the space, and when it can be closed, shapes both the design and the order of work.',
-    send: ['Rough dimensions and photos of the space', 'How staff and customers use it', 'What has to stay open during the work', 'Your target opening or moving date'],
+    id: 'property-developer', title: 'Property developers', as: 'a property developer',
+    matters: 'Doors, wardrobes and kitchens repeat across every unit, so one small decision is multiplied many times. Approving a sample unit first settles quality and cost before the full run.',
+    send: ['Unit types and how many of each', 'Floor plans and door schedule', 'The finish level you are aiming for', 'Phasing and handover dates'],
+  },
+  {
+    id: 'office', title: 'Office owners', as: 'an office owner',
+    matters: 'Every day of disruption has a cost. How teams use the space, where cables run and when it can be closed shape both the design and the order of work.',
+    send: ['Rough dimensions and photos of the space', 'How many people work there', 'Power, data and storage needs', 'Your target moving date'],
+  },
+  {
+    id: 'retail', title: 'Retail businesses', as: 'a retail business',
+    matters: 'Counters and displays are handled all day and have to keep the product in view. Durable edges and parts that can be replaced matter as much as the first impression.',
+    send: ['Shop plan or rough dimensions', 'What you sell and how it is displayed', 'Brand colours or guidelines', 'Your opening date'],
   },
 ]
 export const findRole = (id: string | null) => commercialRoles.find((role) => role.id === id)

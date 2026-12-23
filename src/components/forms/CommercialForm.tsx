@@ -17,7 +17,7 @@ const steps: { title: string; rules: FieldRule[] }[] = [
     title: 'The project',
     rules: [
       { name: 'role', label: 'Your role', required: true },
-      { name: 'projectType', label: 'Project type', required: true },
+      { name: 'projectType', label: 'Project category', required: true },
       { name: 'location', label: 'Project location', required: true },
     ],
   },
@@ -42,7 +42,7 @@ const steps: { title: string; rules: FieldRule[] }[] = [
 const allRules = steps.flatMap((step) => step.rules)
 
 const roles = [...commercialRoles.map((role) => role.title), 'Other']
-const projectTypes = ['Commercial plaza', 'Office', 'Retail space', 'Corporate interior', 'Hospitality', 'Residential development', 'Commercial furniture', 'Other']
+const projectTypes = ['Commercial plaza', 'Office', 'Retail space', 'Reception area', 'Architectural wall panels', 'Commercial furniture', 'Interior woodwork', 'Residential development', 'Hospitality', 'Other']
 const scopes = ['Single item or area', 'One room or unit', 'Several rooms or units', 'Full floor', 'Whole building', 'Not defined yet']
 const timelines = ['Within 1 month', '1 to 3 months', '3 to 6 months', 'More than 6 months', 'Still planning']
 
@@ -103,7 +103,7 @@ export function CommercialForm() {
         {step === 0 && (
           <>
             <SelectField label="Your role" options={roles} {...field('role')} />
-            <SelectField label="Project type" options={projectTypes} {...field('projectType')} />
+            <SelectField label="Project category" options={projectTypes} {...field('projectType')} />
             <TextField label="Project location" placeholder="Area and city" className="sm:col-span-2" {...field('location')} />
           </>
         )}

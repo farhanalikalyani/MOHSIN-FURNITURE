@@ -35,7 +35,7 @@ export function ServicesStage() {
             />
           ) : null,
         )}
-        <div className="absolute inset-0 bg-linear-to-r from-ink/95 from-15% via-ink/65 via-50% to-transparent to-80%" />
+        <div className="absolute inset-0 bg-linear-to-r from-ink/95 from-25% via-ink/80 via-55% to-transparent to-90%" />
       </div>
 
       <div className="shell relative py-16 lg:py-20">
@@ -47,7 +47,7 @@ export function ServicesStage() {
                 to={`/services/${service.serviceId}`}
                 onMouseEnter={() => setActive(i)}
                 onFocus={() => setActive(i)}
-                className="grid grid-cols-[5.5rem_1fr_auto] items-center gap-4 py-3 lg:grid-cols-[minmax(0,36rem)_19rem_auto] lg:gap-x-8 lg:py-1"
+                className="grid grid-cols-[5.5rem_1fr_auto] items-center gap-4 py-3 lg:grid-cols-[17rem_16rem_auto] lg:gap-x-6 xl:grid-cols-[24rem_19rem_auto] xl:gap-x-8 lg:py-1"
               >
                 <Photo name={service.photo} decorative sizes="6rem" className="aspect-square w-full lg:hidden" />
                 <span className="lg:contents">
@@ -63,7 +63,7 @@ export function ServicesStage() {
                     {service.summary}
                   </span>
                 </span>
-                <ArrowRight aria-hidden size={20} strokeWidth={1.5} className={cx('text-gold transition-opacity duration-300', i !== active && 'lg:opacity-0')} />
+                <ArrowRight aria-hidden size={20} strokeWidth={1.5} className={cx('text-gold transition-opacity duration-300 lg:text-cream', i !== active && 'lg:opacity-0')} />
               </Link>
             </li>
           ))}

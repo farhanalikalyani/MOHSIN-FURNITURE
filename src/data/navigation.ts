@@ -9,7 +9,6 @@ export const mainNav: NavItem[] = [
   { label: 'Services', to: '/services' },
   { label: 'Commercial', to: '/commercial' },
   { label: 'Portfolio', to: '/portfolio' },
-  { label: 'Process', to: '/process' },
   { label: 'Contact', to: '/contact' },
 ]
 

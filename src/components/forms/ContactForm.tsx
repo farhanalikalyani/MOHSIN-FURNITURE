@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { useSearchParams } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import { Button } from '@/components/common/Button'
 import { findProject } from '@/data/projects'
 import { services } from '@/data/services'
@@ -50,6 +50,11 @@ export function ContactForm() {
           onChange={(value) => set('projectKind', value)}
           className="sm:col-span-2"
         />
+        {values.projectKind === 'Commercial' && (
+          <p className="border-l-2 border-gold pl-4 text-[0.9375rem] sm:col-span-2">
+            For larger projects, the <Link to="/commercial#enquiry" className="font-semibold text-walnut underline decoration-gold underline-offset-4">commercial enquiry form</Link> also covers scope, timeline and drawings.
+          </p>
+        )}
         <TextArea
           label="Project details"
           placeholder="What you need, rough sizes, preferred timber or finish, and when you need it"

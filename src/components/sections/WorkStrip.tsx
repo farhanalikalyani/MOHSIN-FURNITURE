@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import { Link } from 'react-router'
-import { TextLink } from '@/components/common/Button'
+import { ButtonLink } from '@/components/common/Button'
 import { Photo } from '@/components/common/Photo'
 import { business } from '@/data/business'
 import { featuredProjects } from '@/data/projects'
@@ -66,16 +66,19 @@ export function WorkStrip() {
                   className="h-full w-full transition-[scale] duration-1000 ease-out-soft group-hover:scale-[1.03]"
                 />
               </span>
-              <span className="mt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-0.5">
-                <span className="label text-walnut">{project.name}</span>
-                <span className="text-sm text-muted-deep">{project.category}{project.sample && ', demonstration'}</span>
+              <span className="mt-4 block text-sm text-muted-deep">{project.category}{project.sample && ', demonstration'}</span>
+              <h3 className="mt-1 text-heading text-walnut">{project.name}</h3>
+              <span className="mt-1.5 block max-w-xl text-[0.9375rem] leading-normal text-muted-deep">{project.summary}</span>
+              <span className="mt-3 inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-walnut">
+                <span className="border-b border-current/35 pb-0.5 transition-colors duration-300 group-hover:border-current">View project</span>
+                <ArrowRight aria-hidden size={16} strokeWidth={1.75} className="transition-transform duration-300 group-hover:translate-x-1" />
               </span>
             </Link>
           </li>
         ))}
       </ul>
-      <div className="shell mt-6">
-        <TextLink to="/portfolio" className="text-walnut">View the full portfolio</TextLink>
+      <div className="shell mt-8">
+        <ButtonLink to="/portfolio" variant="outline" arrow className="max-sm:w-full">View the full portfolio</ButtonLink>
       </div>
     </section>
   )
