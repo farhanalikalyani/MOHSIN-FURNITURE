@@ -29,7 +29,6 @@ Stock placeholders from Unsplash. The ID identifies the original image on images
 | fluted-desk.jpg | photo-1784012980517-005c26585344 |
 | chest-detail.jpg | photo-1544691560-fc2053d97726 |
 | timber-chair.jpg | photo-1601811617286-1a57da60328f |
-| retail-display.jpg | photo-1766802981192-94ae15c20f2a |
 | slat-wall.jpg | photo-1758800601695-6516d7430b1c |
 | shelf-wall.jpg | photo-1761971975684-9b900192df96 |
 | plaza-slats.jpg | photo-1781967652468-81a56c3d478d |

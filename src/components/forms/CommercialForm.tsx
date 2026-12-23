@@ -1,6 +1,9 @@
+import { useEffect } from 'react'
 import { Paperclip } from 'lucide-react'
 import { Button } from '@/components/common/Button'
+import { useSearchParams } from 'react-router'
 import { business } from '@/data/business'
+import { findProject } from '@/data/projects'
 import { enquiryChannel, type FieldRule } from '@/lib/enquiry'
 import { EnquiryStatus } from './EnquiryStatus'
 import { SelectField, TextArea, TextField } from './Fields'
@@ -23,7 +26,16 @@ const scopes = ['Single item or area', 'One room or unit', 'Several rooms or uni
 const timelines = ['Within 1 month', '1 to 3 months', '3 to 6 months', 'More than 6 months', 'Still planning']
 
 export function CommercialForm() {
-  const { files, setFiles, field, submit, status, message, formRef } = useEnquiryForm('Commercial enquiry', rules)
+  const { files, setFiles, set, field, submit, status, message, formRef } = useEnquiryForm('Commercial enquiry', rules)
+  const [params] = useSearchParams()
+  const project = findProject(params.get('project') ?? undefined)
+
+  useEffect(() => {
+    if (project) set('description', `We are planning something similar to "${project.name}" in your portfolio.\n`)
+    // Only when the link that brought the visitor here changes
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [project])
+
   const canAttach = Boolean(business.enquiry.endpoint) && business.enquiry.acceptsAttachments
 
   return (

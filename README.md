@@ -19,9 +19,9 @@ React, Vite, TypeScript, Tailwind CSS, Framer Motion, React Router. Every page i
    - Set `whatsapp` and both forms open a WhatsApp chat with the enquiry written out.
    - Set `enquiry.endpoint` to a form service or API and forms are sent there instead. Set `acceptsAttachments` to `true` only if it accepts multipart uploads; that turns on the file field in the commercial form.
    - With neither set, visitors are told clearly that the enquiry was not sent.
-3. **Photos:** overwrite a file in `photos/` keeping its name, update its description in `src/data/photos.ts`, then run `npm run images`. To add a photo, put it in `photos/`, run the command, then add its description.
+3. **Photos:** overwrite a file in `photos/` keeping its name, update its description in `src/data/photos.ts`, then run `npm run images`. `photos/grade.json` tones down the colour of some stock photos so they sit together: delete the line for any photo you replace with your own. To add a photo, put it in `photos/`, run the command, then add its description.
 4. **Projects:** `src/data/projects.ts`. Replace each sample and set `sample: false`. Samples carry a visible label and a `noindex` tag, and are left out of the sitemap.
-5. **Services:** `src/data/services.ts`. The list is provisional. Pages, forms and the footer follow it.
+5. **Services:** `src/data/services.ts`. The list is provisional. Each entry gets its own page at `/services/<id>`, and the forms, footer and sitemap follow the list.
 6. **Other copy:** `src/data/content.ts`, `src/pages/About.tsx`, `src/pages/Commercial.tsx`.
 7. **Logo:** `src/components/common/Logo.tsx` and `public/favicon.svg`.
 8. When everything is genuine, set `showPlaceholderNotices: false` in `business.ts`.

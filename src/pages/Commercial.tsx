@@ -1,90 +1,83 @@
-import { ButtonAnchor, ButtonLink } from '@/components/common/Button'
-import { ReceptionElevation } from '@/components/common/Drawing'
+import { ButtonAnchor, TextLink } from '@/components/common/Button'
 import { StockNote } from '@/components/common/Notices'
 import { Photo } from '@/components/common/Photo'
-import { ImageReveal, Reveal } from '@/components/common/Reveal'
 import { CommercialForm } from '@/components/forms/CommercialForm'
-import { ImageHero } from '@/components/sections/ImageHero'
-import { commercialCapabilities, commercialSteps } from '@/data/content'
-import { cx } from '@/lib/cx'
+import { commercialAreas, commercialSteps, tenderPack } from '@/data/content'
 
-const audiences = [
-  { title: 'Architects and designers', text: 'Send drawings and finish references. We raise buildability questions early, while they are still easy to answer.' },
-  { title: 'Contractors and developers', text: 'Share the scope, programme and site conditions, and we plan the woodwork around them.' },
-  { title: 'Plaza, office and shop owners', text: 'No drawings yet? Describe the space and what it needs to do, and we start from there.' },
+const packs = [
+  { title: 'If you have drawings', audience: 'Architects, designers and contractors', items: tenderPack.withDrawings },
+  { title: 'If you are starting from an idea', audience: 'Plaza, office and shop owners', items: tenderPack.withoutDrawings },
 ]
 
 export default function Commercial() {
   return (
     <>
-      <ImageHero
-        photo="reception-2"
-        title="Built for Bigger Visions."
-        text="Professional woodworking for plazas, offices, retail and corporate interiors, from the first drawing to the final adjustment on site."
-      >
-        <ButtonAnchor href="#enquiry" arrow>Discuss a Commercial Project</ButtonAnchor>
-        <ButtonLink to="/portfolio?category=Commercial" variant="outline-light">View Commercial Portfolio</ButtonLink>
-      </ImageHero>
+      <section className="bg-ink text-cream">
+        <div className="shell animate-rise pb-12 pt-28 lg:pb-16 lg:pt-40">
+          <h1 className="text-hero">Built for Bigger Visions.</h1>
+          <div className="mt-7 grid gap-x-16 gap-y-7 lg:grid-cols-[1fr_auto] lg:items-end">
+            <p className="max-w-2xl text-lead text-cream/90">
+              Woodwork packages for plazas, offices, retail and corporate interiors. Send a drawing set or a rough brief, and we work out the scope with you.
+            </p>
+            <div className="flex flex-col gap-x-7 gap-y-2 sm:flex-row sm:items-center">
+              <ButtonAnchor href="#enquiry" arrow>Discuss a Commercial Project</ButtonAnchor>
+              <TextLink to="/portfolio?category=Commercial">View Commercial Portfolio</TextLink>
+            </div>
+          </div>
+        </div>
+        <Photo name="lift-lobby" priority sizes="100vw" className="h-[clamp(18rem,52vw,46rem)] w-full" />
+      </section>
 
       <section className="section shell">
-        <Reveal>
-          <h2 className="max-w-3xl text-title text-walnut">Woodwork that fits into a larger project</h2>
-        </Reveal>
-        <div className="mt-10 grid gap-x-12 gap-y-9 border-t border-line pt-9 md:grid-cols-3 lg:mt-14">
-          {audiences.map((item) => (
-            <Reveal key={item.title}>
-              <h3 className="text-heading text-walnut">{item.title}</h3>
-              <p className="mt-3">{item.text}</p>
-            </Reveal>
+        <h2 className="max-w-3xl text-title text-walnut">What we can take on, by part of the building</h2>
+        <ul className="mt-8 border-t border-line lg:mt-12">
+          {commercialAreas.map((area) => (
+            <li key={area.title} className="grid grid-cols-[1fr_6rem] items-center gap-x-6 gap-y-1 border-b border-line py-4 sm:grid-cols-[1fr_10rem] lg:grid-cols-[22rem_1fr_13rem] lg:gap-x-12">
+              <h3 className="text-heading text-walnut max-lg:self-end">{area.title}</h3>
+              <p className="max-w-xl max-lg:row-start-2 max-lg:self-start max-lg:text-[0.9375rem]">{area.items}</p>
+              <Photo name={area.photo} decorative sizes="(min-width: 64rem) 13rem, 10rem" className="aspect-4/3 w-full max-lg:row-span-2" />
+            </li>
           ))}
+        </ul>
+        <StockNote className="mt-4 text-muted-deep" />
+      </section>
+
+      <section className="border-y border-line bg-white">
+        <div className="shell section">
+          <h2 className="max-w-3xl text-title text-walnut">What to send us for a useful quotation</h2>
+          <div className="mt-8 grid gap-x-16 gap-y-10 lg:mt-12 lg:grid-cols-2">
+            {packs.map((pack) => (
+              <div key={pack.title}>
+                <h3 className="label text-walnut">{pack.title}</h3>
+                <p className="text-[0.9375rem] text-muted-deep">{pack.audience}</p>
+                <ul className="mt-4 border-t border-line">
+                  {pack.items.map((item) => <li key={item} className="border-b border-line py-3">{item}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="section bg-ink text-cream">
-        <div className="shell">
-          <Reveal>
-            <h2 className="max-w-3xl text-title">Commercial capabilities</h2>
-          </Reveal>
-          <ul className="mt-10 grid gap-x-6 gap-y-12 md:grid-cols-2 lg:mt-14 lg:grid-cols-6">
-            {commercialCapabilities.map((item, i) => (
-              <li key={item.title} className={cx(i < 2 ? 'lg:col-span-3' : 'lg:col-span-2', i === 4 && 'md:max-lg:col-span-2')}>
-                <ImageReveal className={cx('aspect-4/3', i === 4 && 'md:max-lg:aspect-21/9')}>
-                  <Photo name={item.photo} decorative sizes={i < 2 ? '(min-width: 48rem) 45vw, 92vw' : '(min-width: 64rem) 30vw, (min-width: 48rem) 45vw, 92vw'} className="h-full w-full" />
-                </ImageReveal>
-                <h3 className="mt-5 text-heading">{item.title}</h3>
-                <p className="mt-2 max-w-lg text-cream/80">{item.text}</p>
-              </li>
-            ))}
-          </ul>
-          <StockNote className="mt-8 text-cream/70" />
-        </div>
-      </section>
-
-      <section className="section shell grid items-center gap-x-16 gap-y-12 lg:grid-cols-2">
-        <div>
-          <Reveal>
-            <h2 className="text-title text-walnut">How a commercial project starts</h2>
-          </Reveal>
-          <ol className="mt-9 border-t border-line">
-            {commercialSteps.map((step, i) => (
-              <li key={step.title} className="border-b border-line py-6">
-                <h3 className="text-heading text-walnut">{i + 1}. {step.title}</h3>
-                <p className="mt-1.5">{step.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div className="bg-ink p-5 sm:p-10">
-          <ReceptionElevation className="w-full text-cream/80" />
-        </div>
+      <section className="section shell">
+        <h2 className="max-w-3xl text-title text-walnut">What you receive at each step</h2>
+        <ol className="mt-8 border-t border-line lg:mt-12">
+          {commercialSteps.map((step, i) => (
+            <li key={step.title} className="grid gap-x-12 gap-y-1 border-b border-line py-5 lg:grid-cols-[18rem_1fr_18rem]">
+              <h3 className="label text-walnut">{i + 1}. {step.title}</h3>
+              <p>{step.text}</p>
+              <p className="font-semibold text-gold-deep">{step.receive}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section id="enquiry" className="border-t border-line bg-white">
         <div className="shell section grid gap-x-16 gap-y-10 lg:grid-cols-12">
-          <Reveal className="lg:col-span-4">
+          <div className="lg:col-span-4">
             <h2 className="text-title text-walnut">Commercial enquiry</h2>
-            <p className="mt-5 text-[1.0625rem]">Tell us about the space and the scope. The more you can share now, the more useful our first reply will be.</p>
-          </Reveal>
+            <p className="mt-5 text-lead">Tell us about the space and the scope. The more you can share now, the more useful our first reply will be.</p>
+          </div>
           <div className="lg:col-span-8"><CommercialForm /></div>
         </div>
       </section>

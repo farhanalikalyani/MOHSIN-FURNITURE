@@ -11,8 +11,8 @@ const linkClass = 'inline-block py-1.5 text-cream/75 transition-colors duration-
 export function Footer() {
   return (
     <footer className="border-t border-line-dark bg-ink text-cream">
-      <div className="shell grid gap-x-10 gap-y-12 pb-14 pt-20 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.8fr_1.1fr_1.2fr]">
-        <div className="max-w-sm">
+      <div className="shell grid gap-x-10 grid-cols-2 gap-y-10 pb-12 pt-14 lg:pt-20 lg:grid-cols-[1.5fr_0.8fr_1.1fr_1.2fr]">
+        <div className="max-w-sm max-lg:col-span-2">
           <Logo />
           <p className="mt-7 font-display text-2xl leading-snug">{business.tagline}</p>
           <p className="mt-4 text-[0.9375rem] text-cream/75">
@@ -21,7 +21,7 @@ export function Footer() {
         </div>
 
         <nav aria-label="Footer">
-          <h2 className="mb-3 text-xl text-gold">Explore</h2>
+          <h2 className="mb-3 label text-gold">Explore</h2>
           <ul className="text-[0.9375rem]">
             {footerNav.map((item) => (
               <li key={item.to}>
@@ -32,18 +32,18 @@ export function Footer() {
         </nav>
 
         <nav aria-label="Services">
-          <h2 className="mb-3 text-xl text-gold">Services</h2>
+          <h2 className="mb-3 label text-gold">Services</h2>
           <ul className="text-[0.9375rem]">
             {services.map((service) => (
               <li key={service.id}>
-                <Link to={`/services#${service.id}`} className={linkClass}>{service.title}</Link>
+                <Link to={`/services/${service.id}`} className={linkClass}>{service.title}</Link>
               </li>
             ))}
           </ul>
         </nav>
 
-        <div>
-          <h2 className="mb-3 text-xl text-gold">Contact</h2>
+        <div className="max-lg:col-span-2">
+          <h2 className="mb-3 label text-gold">Contact</h2>
           <ul className="text-[0.9375rem] text-cream/75 [&>li]:py-1.5">
             <li>{business.phone ? <a href={phoneUrl()} className="hover:text-cream">{business.phone}</a> : <Pending label="Phone number" />}</li>
             <li>

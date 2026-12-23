@@ -1,14 +1,13 @@
 import { StageDrawing } from '@/components/common/Drawing'
-import { Reveal } from '@/components/common/Reveal'
-import { FinalCta } from '@/components/sections/FinalCta'
-import { PlainHero } from '@/components/sections/ImageHero'
+import { ProjectCta } from '@/components/sections/ProjectCta'
+import { PageIntro } from '@/components/sections/PageIntro'
 import { processStages } from '@/data/content'
 import { cx } from '@/lib/cx'
 
 export default function Process() {
   return (
     <>
-      <PlainHero
+      <PageIntro
         title="From a rough sketch to a finished piece"
         text="Every project moves through four stages. You always know which one you are in, what we are doing, and what we need from you."
       />
@@ -19,9 +18,9 @@ export default function Process() {
               <div className="lg:col-span-6">
                 <StageDrawing stage={i} className="mx-auto w-full max-w-xl text-walnut" />
               </div>
-              <Reveal className="lg:col-span-6">
+              <div className="lg:col-span-6">
                 <h2 className="text-title text-walnut">{i + 1}. {stage.title}</h2>
-                <p className="mt-5 max-w-xl text-[1.0625rem]">{stage.detail}</p>
+                <p className="mt-5 max-w-xl text-lead">{stage.detail}</p>
                 <dl className="mt-7 grid max-w-xl gap-6 border-t border-line pt-6 sm:grid-cols-2">
                   <div>
                     <dt className="font-semibold text-walnut">What we need from you</dt>
@@ -32,12 +31,12 @@ export default function Process() {
                     <dd className="mt-1 text-[0.9375rem] text-muted-deep">{stage.outcome}</dd>
                   </div>
                 </dl>
-              </Reveal>
+              </div>
             </div>
           </li>
         ))}
       </ol>
-      <FinalCta />
+      <ProjectCta />
     </>
   )
 }

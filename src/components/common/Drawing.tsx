@@ -51,7 +51,7 @@ const stages = [
     label: 'Loose pencil sketch of a sideboard',
     art: (
       <>
-        <Line d="M10 150C80 148 180 151 250 149" width={0.9} />
+        <Line d="M0 150C80 148 180 151 260 150" width={0.9} />
         <Line d="M27 63C90 60 170 64 234 61M31 60C100 64 160 60 229 64" />
         <Line d="M30 58C28 85 32 110 29 136M228 60C232 88 227 108 231 135" delay={0.2} />
         <Line d="M26 132C95 135 165 130 235 133" delay={0.35} />
@@ -65,7 +65,7 @@ const stages = [
     label: 'Measured drawing of the sideboard with dimension lines',
     art: (
       <>
-        <Line d="M10 150H250" width={0.9} />
+        <Line d="M0 150H260" width={0.9} />
         <Line d={rect(30, 62, 200, 70)} />
         <Line d="M97 62v70M163 62v70M44 132v18M216 132v18" delay={0.25} />
         <Fade>
@@ -80,7 +80,7 @@ const stages = [
     label: 'The sideboard as separate parts, ready for assembly',
     art: (
       <>
-        <Line d="M10 150H250" width={0.9} />
+        <Line d="M0 150H260" width={0.9} />
         <Line d={rect(30, 26, 200, 8)} />
         <Line d={`${rect(16, 52, 8, 70)}${rect(236, 52, 8, 70)}`} delay={0.2} />
         <Line d={`${rect(44, 56, 50, 58)}${rect(105, 56, 50, 58)}${rect(166, 56, 50, 58)}`} delay={0.35} />
@@ -95,7 +95,7 @@ const stages = [
     label: 'The finished sideboard in place',
     art: (
       <>
-        <Line d="M10 150H250" width={0.9} />
+        <Line d="M0 150H260" width={0.9} />
         <Fade delay={0.3}>
           <path d={rect(30, 62, 200, 70)} fill="var(--color-walnut)" />
           <path d="M44 132v18M216 132v18" stroke="var(--color-walnut)" strokeWidth={3} />
@@ -132,9 +132,9 @@ export function ReceptionElevation({ className }: { className?: string }) {
       <Line d="M24 410H616" width={1.6} />
       <Line d={rect(60, 90, 500, 320)} delay={0.1} />
       <Line d={slats.map((x) => `M${x} 90V410`).join('')} delay={0.3} width={0.9} />
-      <Line d="M250 90v66M320 90v66M390 90v66M240 156h20v34h-20zM310 156h20v34h-20zM380 156h20v34h-20z" delay={0.6} fill="var(--color-ink)" />
-      <Line d={rect(150, 290, 340, 120)} delay={0.7} fill="var(--color-ink)" width={1.6} />
-      <Line d={rect(138, 276, 364, 14)} delay={0.8} fill="var(--color-ink)" width={1.6} />
+      <Line d="M250 90v66M320 90v66M390 90v66M240 156h20v34h-20zM310 156h20v34h-20zM380 156h20v34h-20z" delay={0.6} fill="var(--drawing-fill, var(--color-ink))" />
+      <Line d={rect(150, 290, 340, 120)} delay={0.7} fill="var(--drawing-fill, var(--color-ink))" width={1.6} />
+      <Line d={rect(138, 276, 364, 14)} delay={0.8} fill="var(--drawing-fill, var(--color-ink))" width={1.6} />
       <Line d="M166 306h308v88H166z" delay={1} width={0.9} />
       <Line d="M60 52H560M60 42v22M150 46v12M490 46v12M560 42v22" delay={1.1} stroke={GOLD} width={1.4} />
       <Line d="M600 90V410M590 90h22M594 276h14M590 410h22" delay={1.2} stroke={GOLD} width={1.4} />

@@ -5,7 +5,7 @@
  * To replace a photo: overwrite /photos/<name>.jpg with your own picture,
  * keep the same file name, then run `npm run images`.
  */
-import { mkdir, readdir, rm, stat, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import sharp from 'sharp'
 
@@ -18,6 +18,22 @@ await mkdir(OUT, { recursive: true })
 const files = (await readdir(SRC)).filter((f) => /\.(jpe?g|png|webp|avif)$/i.test(f)).sort()
 const manifest = {}
 const expected = new Set(['og.jpg'])
+const gradeFile = path.join(SRC, 'grade.json')
+const grades = JSON.parse(await readFile(gradeFile, 'utf8').catch(() => '{}'))
+const gradeTime = await stat(gradeFile).then((s) => s.mtimeMs, () => 0)
+
+/** Opens a photo with its rotation, crop and colour correction applied. */
+async function open(file) {
+  const { crop, ...modulate } = grades[path.parse(file).name] ?? {}
+  let image = sharp(await sharp(path.join(SRC, file)).rotate().toBuffer())
+  if (crop) {
+    const { width, height } = await image.metadata()
+    const [x, y, w, h] = crop
+    image = image.extract({ left: Math.round(x * width), top: Math.round(y * height), width: Math.round(w * width), height: Math.round(h * height) })
+  }
+  if (Object.keys(modulate).length) image = image.modulate(modulate)
+  return image
+}
 
 async function isFresh(target, sourceTime) {
   if (FORCE) return false
@@ -30,9 +46,9 @@ async function isFresh(target, sourceTime) {
 
 async function processFile(file) {
   const name = path.parse(file).name
-  const source = path.join(SRC, file)
-  const sourceTime = (await stat(source)).mtimeMs
-  const image = sharp(source).rotate()
+  const changed = (await stat(path.join(SRC, file))).mtimeMs
+  const sourceTime = grades[name] ? Math.max(changed, gradeTime) : changed
+  const image = await open(file)
   const { info } = await image.clone().toBuffer({ resolveWithObject: true })
   const widths = WIDTHS.filter((w) => w < info.width)
   if (!widths.length || info.width < 2000) widths.push(info.width)
@@ -55,7 +71,7 @@ await Promise.all(Array.from({ length: 4 }, async () => {
 
 // Social sharing card
 const hero = files.find((f) => path.parse(f).name === 'hero')
-if (hero) await sharp(path.join(SRC, hero)).rotate().resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 80 }).toFile(path.join(OUT, 'og.jpg'))
+if (hero) await (await open(hero)).resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 80 }).toFile(path.join(OUT, 'og.jpg'))
 
 // Remove generated files whose source photo no longer exists
 for (const f of await readdir(OUT)) if (/-\d+\.webp$/.test(f) && !expected.has(f)) await rm(path.join(OUT, f))

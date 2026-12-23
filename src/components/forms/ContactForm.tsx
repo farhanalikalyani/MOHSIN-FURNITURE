@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useSearchParams } from 'react-router'
 import { Button } from '@/components/common/Button'
+import { findProject } from '@/data/projects'
 import { services } from '@/data/services'
 import { enquiryChannel, type FieldRule } from '@/lib/enquiry'
 import { EnquiryStatus } from './EnquiryStatus'
@@ -22,13 +23,15 @@ export function ContactForm() {
   const { values, errors, set, field, submit, status, message, formRef } = useEnquiryForm('New enquiry', rules)
   const [params] = useSearchParams()
   const requested = params.get('service')
+  const project = findProject(params.get('project') ?? undefined)
 
   useEffect(() => {
     const service = services.find((s) => s.id === requested)
     if (service) set('service', service.title)
+    if (project) set('details', `I am interested in something similar to "${project.name}" in your portfolio.\n`)
     // Only when the link that brought the visitor here changes
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [requested])
+  }, [requested, project])
 
   return (
     <div>

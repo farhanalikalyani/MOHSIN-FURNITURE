@@ -46,12 +46,17 @@
   --font-display: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, serif;
   --font-sans: 'Manrope', 'Manrope Fallback', system-ui, sans-serif;
 
-  --text-hero: clamp(2.75rem, 1.6rem + 4.6vw, 5.5rem);
-  --text-hero--line-height: 0.98;
-  --text-title: clamp(2.25rem, 1.6rem + 2.6vw, 3.875rem);
+  --text-hero: clamp(2.875rem, 1.7rem + 4.7vw, 6rem);
+  --text-hero--line-height: 0.96;
+  --text-title: clamp(2.125rem, 1.6rem + 2.2vw, 3.5rem);
   --text-title--line-height: 1.04;
-  --text-heading: clamp(1.625rem, 1.4rem + 0.9vw, 2.125rem);
-  --text-heading--line-height: 1.15;
+  --text-heading: clamp(1.75rem, 1.55rem + 0.8vw, 2.25rem);
+  --text-heading--line-height: 1.12;
+  /* The display serif is too fine below about 28px, so small headings use the sans */
+  --text-label: 1.125rem;
+  --text-label--line-height: 1.35;
+  --text-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+  --text-lead--line-height: 1.6;
 
   --ease-out-soft: cubic-bezier(0.22, 0.7, 0.2, 1);
 }
@@ -61,6 +66,7 @@
     scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
   }
+  :root { --gutter: calc(max(0px, (100vw - 90rem) / 2) + clamp(1.25rem, 4.5vw, 4.5rem)); }
   body {
     @apply bg-cream font-sans text-base leading-relaxed text-text antialiased;
     overflow-x: clip;
@@ -91,7 +97,19 @@
   padding-inline: clamp(1.25rem, 4.5vw, 4.5rem);
 }
 @utility section {
-  padding-block: clamp(4.5rem, 9vw, 9rem);
+  padding-block: clamp(4rem, 7.5vw, 7.5rem);
+}
+/* Small heading in the sans face */
+@utility label {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
 }
 
 /* Hero entrance is plain CSS so it plays before any script loads */

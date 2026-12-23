@@ -1,0 +1,21 @@
+{
+  "_about": "Colour correction and crops applied to stock photos by `npm run images`, so pictures from different photographers sit together. Delete a line when you replace that photo with your own.",
+  "workshop-hands": { "saturation": 0.5, "brightness": 1.04 },
+  "workshop-bench": { "saturation": 0.72, "brightness": 1.1 },
+  "door-hallway": { "saturation": 0.55 },
+  "door-handle-detail": { "saturation": 0.62 },
+  "slat-wall": { "saturation": 0.7, "crop": [0, 0, 1, 0.72] },
+  "plaza-slats": { "saturation": 0.68 },
+  "chest-detail": { "saturation": 0.72 },
+  "wardrobe-walk-in": { "saturation": 0.72 },
+  "panelled-lounge": { "saturation": 0.74 },
+  "office-1": { "saturation": 0.78 },
+  "office-2": { "saturation": 0.8 },
+  "office-3": { "saturation": 0.78 },
+  "office-4": { "saturation": 0.78 },
+  "curve-1": { "saturation": 0.8 },
+  "curve-2": { "saturation": 0.8 },
+  "curve-3": { "saturation": 0.75 },
+  "hero": { "saturation": 0.86, "brightness": 1.12 },
+  "media-wall": { "saturation": 0.9 }
+}

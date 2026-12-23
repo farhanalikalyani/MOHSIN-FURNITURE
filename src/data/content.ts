@@ -1,22 +1,5 @@
 import type { PhotoName } from './photos'
 
-export const commitments = [
-  { title: 'Quality', text: 'Sound materials and joints chosen for the job they have to do.' },
-  { title: 'Craftsmanship', text: 'Work we are comfortable having looked at closely.' },
-  { title: 'Practical design', text: 'Pieces that suit the way a room is actually used.' },
-  { title: 'Attention to detail', text: 'Edges, gaps, grain and hardware all considered.' },
-  { title: 'Customer satisfaction', text: 'Clear communication until the work is right.' },
-]
-
-export const reasons = [
-  { title: '15+ years of experience', text: 'An established, physical carpentry business with more than fifteen years in the trade.' },
-  { title: 'Attention to craftsmanship', text: 'The parts you touch and the parts you never see are held to one standard.' },
-  { title: 'Residential and commercial', text: 'A single wardrobe or a building lobby: the same care, planned at the right scale.' },
-  { title: 'Custom solutions', text: 'Made to your dimensions, your use and your finish, not adapted from stock.' },
-  { title: 'Professional project approach', text: 'Requirements, drawings and scope agreed before production begins.' },
-  { title: 'Commitment to quality', text: 'We would rather correct a detail in the workshop than explain it on site.' },
-]
-
 export interface ProcessStage {
   title: string
   summary: string
@@ -60,52 +43,41 @@ export const processStages: ProcessStage[] = [
   },
 ]
 
-export interface CommercialCapability {
+export interface CommercialArea {
   title: string
-  text: string
+  items: string
   photo: PhotoName
 }
 
-export const commercialSectors = [
-  { title: 'Commercial plazas', text: 'Lobbies, corridors and shared areas' },
-  { title: 'Offices', text: 'Workstations, storage and meeting rooms' },
-  { title: 'Retail spaces', text: 'Counters, shelving and display' },
-  { title: 'Corporate interiors', text: 'Receptions and executive rooms' },
-  { title: 'Commercial furniture', text: 'Pieces made for heavy daily use' },
-  { title: 'Architectural woodwork', text: 'Panelling, ceilings and screens' },
+/** Listed by part of the building, the way a contractor reads a scope. */
+export const commercialAreas: CommercialArea[] = [
+  { title: 'Receptions and lobbies', items: 'Reception counters, feature walls, slatted screens, concealed lighting details', photo: 'reception-2' },
+  { title: 'Plaza common areas', items: 'Lift surrounds, corridor panelling, ceilings, doors and frames', photo: 'lift-lobby' },
+  { title: 'Offices', items: 'Storage walls, workstations, meeting rooms, timber-framed glazed partitions', photo: 'office-2' },
+  { title: 'Retail', items: 'Service counters, wall shelving, display units, fitting rooms', photo: 'shelf-wall' },
+  { title: 'Architectural wall panels', items: 'Slatted, fluted and flat panelling, curved walls, column cladding', photo: 'plaza-slats' },
+  { title: 'Commercial furniture', items: 'Executive desks, conference tables, benches and seating', photo: 'fluted-desk' },
 ]
 
-export const commercialCapabilities: CommercialCapability[] = [
-  {
-    title: 'Office interiors',
-    text: 'Storage walls, workstations, meeting rooms and glazed timber screens, planned around how the team works.',
-    photo: 'office-2',
-  },
-  {
-    title: 'Plaza interiors',
-    text: 'Woodwork for lobbies, lift areas and corridors, where first impressions are made and wear is constant.',
-    photo: 'lift-lobby',
-  },
-  {
-    title: 'Retail spaces',
-    text: 'Service counters, display units and shelving that keep attention on the product.',
-    photo: 'retail-display',
-  },
-  {
-    title: 'Custom commercial furniture',
-    text: 'Reception desks, conference tables and seating made to the dimensions of the space.',
-    photo: 'fluted-desk',
-  },
-  {
-    title: 'Architectural wall panels',
-    text: 'Slatted, fluted and flat panelling set out to align with doors, services and ceilings.',
-    photo: 'plaza-slats',
-  },
-]
+export const tenderPack = {
+  withDrawings: [
+    'Plans, elevations and joinery details',
+    'Finish schedule or material references',
+    'Quantities or a bill of quantities',
+    'Fire, access or building requirements',
+    'Programme dates and site access hours',
+  ],
+  withoutDrawings: [
+    'What the space is and who uses it',
+    'Rough dimensions or a marked-up photo',
+    'Images of interiors you like',
+    'The opening or handover date you need',
+  ],
+}
 
 export const commercialSteps = [
-  { title: 'Share the brief', text: 'Send drawings, photographs or a written scope. An early-stage idea is enough to begin.' },
-  { title: 'Review the scope', text: 'We go through quantities, materials, site conditions and timing, and raise questions early.' },
-  { title: 'Agree the details', text: 'Design, finishes, programme and quotation are confirmed before production.' },
-  { title: 'Produce and install', text: 'Work is made in the workshop and installed in coordination with your site team.' },
+  { title: 'Scope review', text: 'We read the drawings or brief, list what is included, and send back questions.', receive: 'A list of queries and assumptions' },
+  { title: 'Quotation', text: 'Materials, finishes and quantities are priced against the agreed scope.', receive: 'A written quotation' },
+  { title: 'Drawings and samples', text: 'Details and finishes are confirmed with you or your architect before production.', receive: 'Details and finishes to approve' },
+  { title: 'Production and installation', text: 'Work is made in the workshop, then installed in sequence with the other trades.', receive: 'Installed work, checked together' },
 ]

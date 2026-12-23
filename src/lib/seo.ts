@@ -1,6 +1,6 @@
 import { business } from '@/data/business'
 import { findProject, projects } from '@/data/projects'
-import { services } from '@/data/services'
+import { findService, services } from '@/data/services'
 
 export interface PageMeta {
   title: string
@@ -21,7 +21,6 @@ const pages: Record<string, PageMeta> = {
     title: 'About Us | Mohsin Furniture',
     description:
       'Mohsin Furniture is an established carpentry and furniture business with more than 15 years of experience in residential and commercial woodwork.',
-    overlayHeader: true,
   },
   '/services': {
     title: 'Furniture and Carpentry Services | Mohsin Furniture',
@@ -32,7 +31,6 @@ const pages: Record<string, PageMeta> = {
     title: 'Commercial Woodwork and Fit-Out Joinery | Mohsin Furniture',
     description:
       'Woodwork for plazas, offices, retail and corporate interiors. Send drawings or a brief to discuss a commercial project with Mohsin Furniture.',
-    overlayHeader: true,
   },
   '/portfolio': {
     title: 'Portfolio | Mohsin Furniture',
@@ -60,12 +58,14 @@ export const normalisePath = (path: string) => (path.length > 1 ? path.replace(/
 export function getMeta(rawPath: string): PageMeta {
   const path = normalisePath(rawPath)
   if (Object.hasOwn(pages, path)) return pages[path]
+  const service = path.startsWith('/services/') ? findService(path.slice('/services/'.length)) : undefined
+  if (service) return service.meta
   const project = path.startsWith('/portfolio/') ? findProject(path.slice('/portfolio/'.length)) : undefined
   if (project) return { title: `${project.name} | Mohsin Furniture`, description: project.summary, noindex: project.sample }
   return notFound
 }
 
-export const prerenderPaths = [...Object.keys(pages), ...projects.map((p) => `/portfolio/${p.slug}`)]
+export const prerenderPaths = [...Object.keys(pages), ...services.map((s) => `/services/${s.id}`), ...projects.map((p) => `/portfolio/${p.slug}`)]
 export const indexablePaths = prerenderPaths.filter((path) => !getMeta(path).noindex)
 
 /** Only confirmed facts go in: empty business fields are left out entirely. */
@@ -97,8 +97,18 @@ function structuredData(path: string, siteUrl: string) {
       itemListElement: services.map((s, i) => ({
         '@type': 'ListItem',
         position: i + 1,
-        item: { '@type': 'Service', name: s.title, description: s.summary, provider: { '@type': 'Organization', name: business.name } },
+        name: s.title,
+        ...(siteUrl && { url: `${siteUrl}/services/${s.id}` }),
       })),
+    })
+  }
+  const service = path.startsWith('/services/') && findService(path.slice('/services/'.length))
+  if (service) {
+    graph.push({
+      '@type': 'Service',
+      name: service.title,
+      description: service.description,
+      provider: siteUrl ? { '@id': `${siteUrl}/#business` } : { '@type': 'Organization', name: business.name },
     })
   }
   if (siteUrl && path !== '/') {

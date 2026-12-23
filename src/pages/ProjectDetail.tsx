@@ -3,7 +3,7 @@ import { ArrowLeft, Expand } from 'lucide-react'
 import { Link, useParams } from 'react-router'
 import { ButtonLink, TextLink } from '@/components/common/Button'
 import { Photo } from '@/components/common/Photo'
-import { ImageReveal, Reveal } from '@/components/common/Reveal'
+import { ImageReveal } from '@/components/common/Reveal'
 import { Lightbox } from '@/components/portfolio/Lightbox'
 import { photoAlt } from '@/data/photos'
 import { findProject, projects } from '@/data/projects'
@@ -54,11 +54,11 @@ export default function ProjectDetail() {
         ))}
       </div>
 
-      <Reveal className="shell grid gap-x-16 gap-y-10 py-14 lg:grid-cols-12 lg:py-24">
+      <div className="shell grid gap-x-16 gap-y-10 py-14 lg:grid-cols-12 lg:py-24">
         <div className="lg:col-span-6">
           <h2 className="text-title text-walnut">{project.summary}</h2>
-          <p className="mt-6 max-w-2xl text-[1.0625rem]">{project.description}</p>
-          <ButtonLink to="/contact#enquiry" variant="dark" arrow className="mt-8">Discuss a similar project</ButtonLink>
+          <p className="mt-6 max-w-2xl text-lead">{project.description}</p>
+          <ButtonLink to={`/${project.category === 'Commercial' ? 'commercial' : 'contact'}?project=${project.slug}#enquiry`} variant="dark" arrow className="mt-8">Discuss a similar project</ButtonLink>
         </div>
         <dl className="border-t border-line lg:col-span-5 lg:col-start-8">
           {[{ label: 'Category', value: project.category }, ...project.details].map((item) => (
@@ -68,7 +68,7 @@ export default function ProjectDetail() {
             </div>
           ))}
         </dl>
-      </Reveal>
+      </div>
 
       <nav aria-label="Next project" className="border-t border-line bg-white">
         <div className="shell flex flex-col justify-between gap-3 py-10 sm:flex-row sm:items-center">

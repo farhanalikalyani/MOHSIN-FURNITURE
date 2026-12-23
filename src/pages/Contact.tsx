@@ -3,7 +3,7 @@ import { Clock, Mail, MapPin, MessageCircle, Phone, type LucideIcon } from 'luci
 import { TextLink } from '@/components/common/Button'
 import { Pending } from '@/components/common/Notices'
 import { ContactForm } from '@/components/forms/ContactForm'
-import { PlainHero } from '@/components/sections/ImageHero'
+import { PageIntro } from '@/components/sections/PageIntro'
 import { business } from '@/data/business'
 import { fullAddress, hasWhatsApp, phoneUrl, whatsAppUrl } from '@/lib/contact'
 
@@ -25,17 +25,17 @@ export default function Contact() {
   const address = fullAddress()
   return (
     <>
-      <PlainHero
+      <PageIntro
         title="Tell us what you have in mind"
         text="A few details are enough to start: what you need, roughly how big, and where it will go. We will come back with questions and next steps."
       />
-      <div className="shell grid gap-x-16 gap-y-14 pb-[clamp(4.5rem,9vw,9rem)] lg:grid-cols-12">
+      <div className="shell grid gap-x-16 gap-y-14 pb-[clamp(4rem,7.5vw,7.5rem)] lg:grid-cols-12">
         <section id="enquiry" aria-labelledby="enquiry-title" className="lg:col-span-7">
           <h2 id="enquiry-title" className="mb-7 border-t border-line pt-7 text-title text-walnut">Request a quote</h2>
           <ContactForm />
         </section>
 
-        <section aria-labelledby="details-title" className="lg:col-span-5">
+        <section id="contact-details" aria-labelledby="details-title" className="lg:col-span-5">
           <h2 id="details-title" className="border-t border-line pt-7 text-title text-walnut">Contact us</h2>
           <ul className="mt-3">
             <Detail icon={Phone} label="Phone">
@@ -57,18 +57,9 @@ export default function Contact() {
             <Detail icon={Clock} label="Business hours">{business.workingHours || <Pending label="Opening hours" />}</Detail>
           </ul>
 
-          <div className="mt-8 aspect-4/3 border border-line bg-white">
-            {business.mapEmbedUrl ? (
-              <iframe src={business.mapEmbedUrl} title={`Map showing ${business.name}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-full w-full" />
-            ) : (
-              <div className="grid h-full place-items-center p-6 text-center text-muted-deep">
-                <div>
-                  <MapPin aria-hidden size={28} strokeWidth={1.25} className="mx-auto mb-3 text-gold-deep" />
-                  <Pending label="Google Map" />
-                </div>
-              </div>
-            )}
-          </div>
+          {business.mapEmbedUrl && (
+            <iframe src={business.mapEmbedUrl} title={`Map showing ${business.name}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="mt-8 aspect-4/3 w-full border border-line" />
+          )}
           <TextLink to="/commercial#enquiry" className="mt-6 text-walnut">Planning a commercial project? Use the detailed form</TextLink>
         </section>
       </div>

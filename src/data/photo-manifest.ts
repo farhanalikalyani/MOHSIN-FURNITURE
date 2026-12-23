@@ -9,7 +9,7 @@ export const photoManifest = {
       1440,
       2000
     ],
-    "color": "#4a3426"
+    "color": "#46362b"
   },
   "curve-1": {
     "width": 2200,
@@ -20,7 +20,7 @@ export const photoManifest = {
       1440,
       2000
     ],
-    "color": "#512715"
+    "color": "#4c291b"
   },
   "curve-2": {
     "width": 2200,
@@ -31,7 +31,7 @@ export const photoManifest = {
       1440,
       2000
     ],
-    "color": "#513421"
+    "color": "#4d3626"
   },
   "curve-3": {
     "width": 2200,
@@ -42,7 +42,7 @@ export const photoManifest = {
       1440,
       2000
     ],
-    "color": "#503422"
+    "color": "#4a3628"
   },
   "door-hallway": {
     "width": 2200,
@@ -53,7 +53,7 @@ export const photoManifest = {
       1440,
       2000
     ],
-    "color": "#926052"
+    "color": "#83665e"
   },
   "door-handle-detail": {
     "width": 2200,
@@ -64,7 +64,7 @@ export const photoManifest = {
       1440,
       2000
     ],
-    "color": "#502513"
+    "color": "#462a1f"
   },
   "door-panel-detail": {
     "width": 2200,
@@ -75,7 +75,7 @@ export const photoManifest = {
       1440,
       2000
     ],
-    "color": "#3b271a"
+    "color": "#3b261a"
   },
   "fluted-desk": {
     "width": 2200,
@@ -97,7 +97,7 @@ export const photoManifest = {
       1440,
       2000
     ],
-    "color": "#512715"
+    "color": "#542e1e"
   },
   "kitchen-dark-1": {
     "width": 2200,
@@ -119,7 +119,7 @@ export const photoManifest = {
       1440,
       2000
     ],
-    "color": "#9f9a9b"
+    "color": "#9f9a9a"
   },
   "kitchen-dark-3": {
     "width": 2200,
@@ -163,7 +163,7 @@ export const photoManifest = {
       1440,
       2000
     ],
-    "color": "#947561"
+    "color": "#947562"
   },
   "living-panelling": {
     "width": 2200,
@@ -185,7 +185,7 @@ export const photoManifest = {
       1440,
       2000
     ],
-    "color": "#8b715e"
+    "color": "#897260"
   },
   "office-1": {
     "width": 2200,
@@ -196,7 +196,7 @@ export const photoManifest = {
       1440,
       2000
     ],
-    "color": "#b89381"
+    "color": "#b29486"
   },
   "office-2": {
     "width": 2200,
@@ -207,7 +207,7 @@ export const photoManifest = {
       1440,
       2000
     ],
-    "color": "#9b7d6e"
+    "color": "#977e72"
   },
   "office-3": {
     "width": 2200,
@@ -218,7 +218,7 @@ export const photoManifest = {
       1440,
       2000
     ],
-    "color": "#b39c8b"
+    "color": "#af9c90"
   },
   "office-4": {
     "width": 2200,
@@ -229,7 +229,7 @@ export const photoManifest = {
       1440,
       2000
     ],
-    "color": "#ad9487"
+    "color": "#a8958b"
   },
   "panelled-lounge": {
     "width": 1562,
@@ -240,7 +240,7 @@ export const photoManifest = {
       1440,
       1562
     ],
-    "color": "#947153"
+    "color": "#8e735d"
   },
   "plaza-slats": {
     "width": 2200,
@@ -251,7 +251,7 @@ export const photoManifest = {
       1440,
       2000
     ],
-    "color": "#9e7154"
+    "color": "#947460"
   },
   "reception-1": {
     "width": 2200,
@@ -275,17 +275,6 @@ export const photoManifest = {
     ],
     "color": "#74625d"
   },
-  "retail-display": {
-    "width": 2200,
-    "height": 1650,
-    "widths": [
-      480,
-      960,
-      1440,
-      2000
-    ],
-    "color": "#a18674"
-  },
   "shelf-wall": {
     "width": 2200,
     "height": 1467,
@@ -295,18 +284,18 @@ export const photoManifest = {
       1440,
       2000
     ],
-    "color": "#a69b93"
+    "color": "#a69b92"
   },
   "slat-wall": {
     "width": 2200,
-    "height": 1390,
+    "height": 1001,
     "widths": [
       480,
       960,
       1440,
       2000
     ],
-    "color": "#5c513e"
+    "color": "#56422f"
   },
   "timber-chair": {
     "width": 2200,
@@ -328,7 +317,7 @@ export const photoManifest = {
       1440,
       2000
     ],
-    "color": "#846b5d"
+    "color": "#836b5d"
   },
   "wardrobe-walk-in": {
     "width": 2200,
@@ -339,7 +328,7 @@ export const photoManifest = {
       1440,
       2000
     ],
-    "color": "#9f6b46"
+    "color": "#956e54"
   },
   "workshop-bench": {
     "width": 2200,
@@ -350,7 +339,7 @@ export const photoManifest = {
       1440,
       2000
     ],
-    "color": "#775c51"
+    "color": "#7c675f"
   },
   "workshop-hands": {
     "width": 2200,
@@ -361,6 +350,6 @@ export const photoManifest = {
       1440,
       2000
     ],
-    "color": "#554533"
+    "color": "#524940"
   }
 } as const

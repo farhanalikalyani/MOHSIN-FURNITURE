@@ -9,6 +9,7 @@ import NotFound from '@/pages/NotFound'
 import Portfolio from '@/pages/Portfolio'
 import Process from '@/pages/Process'
 import ProjectDetail from '@/pages/ProjectDetail'
+import ServiceDetail from '@/pages/ServiceDetail'
 import Services from '@/pages/Services'
 
 export function App() {
@@ -20,6 +21,7 @@ export function App() {
             <Route index element={<Home />} />
             <Route path="about" element={<About />} />
             <Route path="services" element={<Services />} />
+            <Route path="services/:id" element={<ServiceDetail />} />
             <Route path="commercial" element={<Commercial />} />
             <Route path="portfolio" element={<Portfolio />} />
             <Route path="portfolio/:slug" element={<ProjectDetail />} />

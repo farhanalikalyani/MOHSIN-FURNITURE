@@ -4,7 +4,9 @@ import { Menu, X } from 'lucide-react'
 import { Link, NavLink } from 'react-router'
 import { ButtonLink } from '@/components/common/Button'
 import { Logo } from '@/components/common/Logo'
+import { business } from '@/data/business'
 import { mainNav } from '@/data/navigation'
+import { hasWhatsApp, phoneUrl, whatsAppUrl } from '@/lib/contact'
 import { useScrollLock } from '@/hooks/useScrollLock'
 import { cx } from '@/lib/cx'
 
@@ -145,6 +147,12 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
               <ButtonLink to="/contact#enquiry" onClick={onClose} arrow className="w-full">
                 Request a Quote
               </ButtonLink>
+              {(business.phone || hasWhatsApp()) && (
+                <div className="mt-3 flex justify-center gap-8 font-semibold">
+                  {business.phone && <a href={phoneUrl()} className="py-3">Call us</a>}
+                  {hasWhatsApp() && <a href={whatsAppUrl()} target="_blank" rel="noreferrer" className="py-3">WhatsApp</a>}
+                </div>
+              )}
             </div>
           </m.div>
         )}

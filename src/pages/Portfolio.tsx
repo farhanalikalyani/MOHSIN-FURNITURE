@@ -1,6 +1,6 @@
 import { useSearchParams } from 'react-router'
-import { FinalCta } from '@/components/sections/FinalCta'
-import { PlainHero } from '@/components/sections/ImageHero'
+import { ProjectCta } from '@/components/sections/ProjectCta'
+import { PageIntro } from '@/components/sections/PageIntro'
 import { ProjectGrid } from '@/components/portfolio/ProjectGrid'
 import { business } from '@/data/business'
 import { projectCategories, projects, type ProjectCategory } from '@/data/projects'
@@ -17,7 +17,7 @@ export default function Portfolio() {
 
   return (
     <>
-      <PlainHero
+      <PageIntro
         title="Portfolio"
         text={
           business.showPlaceholderNotices
@@ -25,7 +25,7 @@ export default function Portfolio() {
             : 'Furniture, fitted joinery and architectural woodwork for homes and commercial spaces.'
         }
       />
-      <section className="shell pb-[clamp(4.5rem,9vw,9rem)]" aria-labelledby="projects-title">
+      <section className="shell pb-[clamp(4rem,7.5vw,7.5rem)]" aria-labelledby="projects-title">
         <h2 id="projects-title" className="sr-only">Projects</h2>
         <div role="group" aria-label="Filter by category" className="mb-10 flex flex-wrap gap-2 border-t border-line pt-6">
           {[null, ...projectCategories].map((category) => (
@@ -50,7 +50,7 @@ export default function Portfolio() {
           <p className="py-16 text-center text-muted-deep">No projects in this category yet.</p>
         )}
       </section>
-      <FinalCta />
+      <ProjectCta />
     </>
   )
 }
