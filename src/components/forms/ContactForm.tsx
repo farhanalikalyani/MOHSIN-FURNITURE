@@ -1,0 +1,64 @@
+import { useEffect } from 'react'
+import { useSearchParams } from 'react-router'
+import { Button } from '@/components/common/Button'
+import { services } from '@/data/services'
+import { enquiryChannel, type FieldRule } from '@/lib/enquiry'
+import { EnquiryStatus } from './EnquiryStatus'
+import { RadioGroup, SelectField, TextArea, TextField } from './Fields'
+import { useEnquiryForm } from './useEnquiryForm'
+
+const rules: FieldRule[] = [
+  { name: 'fullName', label: 'Full name', required: true },
+  { name: 'phone', label: 'Phone number', required: true, kind: 'phone' },
+  { name: 'email', label: 'Email', kind: 'email' },
+  { name: 'service', label: 'Service required', required: true },
+  { name: 'projectKind', label: 'Residential or commercial', required: true },
+  { name: 'details', label: 'Project details', required: true, minLength: 10 },
+]
+
+const serviceOptions = [...services.map((s) => s.title), 'Not sure yet']
+
+export function ContactForm() {
+  const { values, errors, set, field, submit, status, message, formRef } = useEnquiryForm('New enquiry', rules)
+  const [params] = useSearchParams()
+  const requested = params.get('service')
+
+  useEffect(() => {
+    const service = services.find((s) => s.id === requested)
+    if (service) set('service', service.title)
+    // Only when the link that brought the visitor here changes
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [requested])
+
+  return (
+    <div>
+      <form ref={formRef} onSubmit={submit} noValidate className="grid gap-6 sm:grid-cols-2">
+        <TextField label="Full name" autoComplete="name" className="sm:col-span-2" {...field('fullName')} />
+        <TextField label="Phone number" type="tel" autoComplete="tel" {...field('phone')} />
+        <TextField label="Email" type="email" autoComplete="email" optional {...field('email')} />
+        <SelectField label="Service required" options={serviceOptions} className="sm:col-span-2" {...field('service')} />
+        <RadioGroup
+          name="projectKind"
+          label="Residential or commercial"
+          options={['Residential', 'Commercial']}
+          value={values.projectKind ?? ''}
+          error={errors.projectKind}
+          onChange={(value) => set('projectKind', value)}
+          className="sm:col-span-2"
+        />
+        <TextArea
+          label="Project details"
+          placeholder="What you need, rough sizes, preferred timber or finish, and when you need it"
+          className="sm:col-span-2"
+          {...field('details')}
+        />
+        <div className="sm:col-span-2">
+          <Button type="submit" variant="dark" arrow disabled={status === 'sending'} className="w-full sm:w-auto">
+            {status === 'sending' ? 'Sending' : enquiryChannel() === 'whatsapp' ? 'Continue on WhatsApp' : 'Send enquiry'}
+          </Button>
+        </div>
+      </form>
+      <EnquiryStatus status={status} message={message} />
+    </div>
+  )
+}
